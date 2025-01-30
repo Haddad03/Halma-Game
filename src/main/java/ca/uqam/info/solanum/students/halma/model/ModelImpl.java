@@ -1,14 +1,13 @@
-import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
-import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
-import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
-import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
+package ca.uqam.info.solanum.students.halma.model;
+
+import ca.uqam.info.solanum.inf2050.f24halma.model.*;
 
 import java.util.Set;
 
-public class ModelImpl implements ModelReadOnly{
+public class ModelImpl implements Model{
     @Override
     public Board getBoard() {
-
+        return new BoardImpl();
     }
 
     @Override
