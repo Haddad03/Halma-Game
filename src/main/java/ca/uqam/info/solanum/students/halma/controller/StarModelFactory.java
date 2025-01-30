@@ -8,6 +8,6 @@ import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 public class StarModelFactory implements ModelFactory{
     @Override
     public Model createModel(int baseSize, String[] players){
-        return new ModelImpl();
+        return new ModelImpl(baseSize, players);
     }
 }
