@@ -12,7 +12,7 @@ public class ModelImpl implements Model{
 
     public ModelImpl(int baseSize, String[] players) {
         this.players = players;
-        this.board = new BoardImpl (baseSize, players);
+        this.board = new BoardImpl (baseSize);
     }
 
     @Override
