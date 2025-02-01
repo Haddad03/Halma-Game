@@ -3,8 +3,11 @@ package ca.uqam.info.solanum.students.halma.model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.*;
 
 import java.time.temporal.ChronoUnit;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Arrays;
+
 
 public class ModelImpl implements Model{
 
@@ -58,8 +61,7 @@ public class ModelImpl implements Model{
         if (playerIndex < 0 || playerIndex >= this.players.length) {
             throw new IllegalArgumentException();
         }
-
-        return playerFields[playerIndex];
+        return Collections.unmodifiableSet(playerFields[playerIndex]);
     }
 
     @Override
@@ -70,28 +72,45 @@ public class ModelImpl implements Model{
 
     @Override
     public boolean isClear(Field field) throws FieldException {
-        // A revoir
 
-
-        if (!(board.getAllFields().contains(field))) {
-            return false;
-        }
-        for (Field field1 : board.getAllFields()) {
+        for (int i = 0; i < playerFields.length; i++) {
+            if (playerFields[i].contains(field)) {
+                return false;
+            }
 
         }
-        if (field.x() == 0 && field.y() == 0) {
-            return true;
-        }else {
-            return false;
-        }
+        return true;
     }
+    @Override
+    public boolean equals(Object other){
 
+        if (this == other) return true;
+
+        if (other == null || getClass() != other.getClass()) return false;
+
+        ModelImpl model = (ModelImpl) other;
+
+        // Comparer tous les attributs
+        // Comparer tous les attributs
+        if (currentPlayer != model.currentPlayer) return false;
+        if (!board.equals(model.board)) return false;
+        if (!Arrays.equals(players, model.players)) return false;
+
+        // Comparer les ensembles de cases occupées par chaque joueur
+        if (playerFields.length != model.playerFields.length) return false;
+        for (int i = 0; i < playerFields.length; i++) {
+            if (!playerFields[i].equals(model.playerFields[i])) {
+                return false;  // Si les ensembles de cases occupées ne sont pas égaux
+            }
+        }
+
+        return true;
+    }
 
     public void setCurrentPlayer(int playerIndex) {
         throw new RuntimeException("Not yet implemented");
 
     }
-
 
     public void occupyField(int playerIndex, Field field) throws FieldException {
         throw new RuntimeException("Not yet implemented");

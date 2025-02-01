@@ -3,6 +3,8 @@ package ca.uqam.info.solanum.students.halma.model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 
+import java.util.Collections;
+import java.util.Objects;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -120,7 +122,7 @@ public class BoardImpl implements Board {
 
 
     public Set<Field> getAllFields() {
-        return allFields;
+        return Collections.unmodifiableSet(allFields);
     }
 
 
@@ -175,38 +177,37 @@ public class BoardImpl implements Board {
 
     public Set<Field> getTargetFieldsForPlayer(int playerIndex) {
         Set<Field> targetFieldsForPlayer = new HashSet<>();
-
+        Set<Field> tousLesHomeFields = getAllHomeFields();
         //Triangle droit
         Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
 
         for (Field field : copyDroit) {
-            switch (playerIndex) {
+            if (tousLesHomeFields.contains(field)) {
+                switch (playerIndex) {
+                    case 0:
+                        //Determine si le joueur 0 est en dehors de sa zone
+                        if (field.x() > milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
 
-                case 0:
-                    //Detrmine si le joueur 0 est en dehors de sa zone
-                    if (field.x() > milieuDuBoard) {
-                        targetFieldsForPlayer.add(field);
-                    }
-                    break;
+                    case 1:
+                        //Detrmine si le joueur 1 est en dehors de sa zone
+                        if (field.y() > boardSize && field.x() <= milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
 
-                case 1:
-                    //Detrmine si le joueur 1 est en dehors de sa zone
-                    if (field.y() > boardSize && field.x() <= milieuDuBoard) {
-                        targetFieldsForPlayer.add(field);
-                    }
-                    break;
-
-                case 2:
-                    //Determine si le joueur 2 est en dehors de sa zone
-                    if (field.y() < boardSize && field.x() >= milieuDuBoard) {
-                        targetFieldsForPlayer.add(field);
-                    }
-                    break;
+                    case 2:
+                        //Determine si le joueur 2 est en dehors de sa zone
+                        if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
+                }
             }
         }
-
         return targetFieldsForPlayer;
-
     }
 
     public Set<Field> getNeighbours(Field field) {
@@ -215,5 +216,35 @@ public class BoardImpl implements Board {
 
     public Field getExtendedNeighbour(Field var1, Field var2) {
         throw new RuntimeException("Not yet implemented");
+    }
+
+
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true; 
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        BoardImpl boardImpl = (BoardImpl) o;
+
+        if (boardSize != boardImpl.boardSize) return false;
+        if (baseSize != boardImpl.baseSize) return false;
+        if (milieuDuBoard != boardImpl.milieuDuBoard) return false;
+
+        // Comparer les ensembles de Field
+        if (!Objects.equals(allFields, boardImpl.allFields)) return false;
+        if (!Objects.equals(allFieldsTriangleGauche, boardImpl.allFieldsTriangleGauche)) return false;
+        if (!Objects.equals(allFieldsTriangleDroit, boardImpl.allFieldsTriangleDroit)) return false;
+
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(allFields, boardSize, baseSize, milieuDuBoard, allFieldsTriangleGauche, allFieldsTriangleDroit);
     }
 }
