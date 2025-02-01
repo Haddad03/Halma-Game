@@ -9,15 +9,17 @@ import java.util.Set;
 public class BoardImpl implements Board {
 
     private Set<Field> allFields;
-    public int boardSize;
-    public int baseSize;
+    private int boardSize;
+    private int baseSize;
+    private int milieuDuBoard;
     private Set<Field> allFieldsTriangleGauche;
     private Set<Field> allFieldsTriangleDroit;
 
     public BoardImpl(int baseSize) {
         this.baseSize = baseSize;
         this.boardSize = baseSize * 4 + 1;
-        int tailleDuTriangleGauche = 3 * baseSize + 1 ;
+        int tailleDuTriangleGauche = 3 * baseSize + 1;
+        this.milieuDuBoard = baseSize * 2 + 1;
 
         allFields = new HashSet<>();
         allFieldsTriangleGauche = new HashSet<>();
@@ -40,32 +42,29 @@ public class BoardImpl implements Board {
     }
 
 
-    void makeBoardbyColum(int tailleDuTriangleGauche,int size, int numClonne){
+    void makeBoardbyColum(int tailleDuTriangleGauche, int size, int numClonne) {
         int verif = 0;
         int nbLigne = size * 6 + 1;
 
         for (int i = 0; i < nbLigne; i++) {
-            if (numClonne == 0){
-                if (i == nbLigne / 2){
-                    allFieldsTriangleGauche.add(new Field(i , numClonne));
+            if (numClonne == 0) {
+                if (i == nbLigne / 2) {
+                    allFieldsTriangleGauche.add(new Field(i, numClonne));
                 }
-            }
-            else{
-                if (numClonne == tailleDuTriangleGauche){
-                    if (i % 2 == 0){
-                        allFieldsTriangleGauche.add(new Field(i , numClonne));
+            } else {
+                if (numClonne == tailleDuTriangleGauche) {
+                    if (i % 2 == 0) {
+                        allFieldsTriangleGauche.add(new Field(i, numClonne));
                     }
-                }
-                else {
+                } else {
                     if (i > nbLigne / 2 - numClonne && i < nbLigne / 2 + numClonne) {
-                        if (verif % 2 != 0){
-                            allFieldsTriangleGauche.add(new Field(i , numClonne));
+                        if (verif % 2 != 0) {
+                            allFieldsTriangleGauche.add(new Field(i, numClonne));
                         }
                         verif++;
-                    }
-                    else {
-                        if ((i == nbLigne / 2 - numClonne) || (i == nbLigne / 2 + numClonne)){
-                            allFieldsTriangleGauche.add(new Field(i , numClonne));
+                    } else {
+                        if ((i == nbLigne / 2 - numClonne) || (i == nbLigne / 2 + numClonne)) {
+                            allFieldsTriangleGauche.add(new Field(i, numClonne));
                         }
                     }
                 }
@@ -74,33 +73,30 @@ public class BoardImpl implements Board {
     }
 
 
-    void makeBoardbyColumBis(int boardSize, int Size, int numClonne){
+    void makeBoardbyColumBis(int boardSize, int Size, int numClonne) {
         int verif = 0;
         int nbLigne = Size * 6 + 1;
 
         for (int i = 0; i < nbLigne; i++) {
-            if (numClonne == boardSize - 1){
-                if (i == nbLigne / 2){
-                    allFieldsTriangleDroit.add(new Field(i , numClonne));
+            if (numClonne == boardSize - 1) {
+                if (i == nbLigne / 2) {
+                    allFieldsTriangleDroit.add(new Field(i, numClonne));
                 }
-            }
-            else{
-                if (numClonne == Size ){
-                    if (i % 2 == 0){
-                        allFieldsTriangleDroit.add(new Field(i , numClonne));
+            } else {
+                if (numClonne == Size) {
+                    if (i % 2 == 0) {
+                        allFieldsTriangleDroit.add(new Field(i, numClonne));
                     }
-                }
-                else {
-                    if ((i > nbLigne / 2 - (boardSize -1 - numClonne)) && (i < nbLigne / 2 +  (boardSize-1 - numClonne)) ){
+                } else {
+                    if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) && (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
 
-                        if (verif % 2 != 0){
-                            allFieldsTriangleDroit.add(new Field(i , numClonne));
+                        if (verif % 2 != 0) {
+                            allFieldsTriangleDroit.add(new Field(i, numClonne));
                         }
                         verif++;
-                    }
-                    else {
-                        if ((i == nbLigne / 2 - (boardSize - 1 -numClonne)) || (i == nbLigne / 2 + (boardSize- 1 - numClonne))){
-                            allFieldsTriangleDroit.add(new Field(i , numClonne));
+                    } else {
+                        if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) || (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
+                            allFieldsTriangleDroit.add(new Field(i, numClonne));
                         }
                     }
                 }
@@ -121,7 +117,7 @@ public class BoardImpl implements Board {
 
         return swappedFields;
     }
-    
+
 
     public Set<Field> getAllFields() {
         return allFields;
@@ -129,10 +125,40 @@ public class BoardImpl implements Board {
 
 
     public Set<Field> getHomeFieldsForPlayer(int playerIndex) {
-        return Set.of();
+
+        Set<Field> homeFieldsForPlayer = new HashSet<>();
+        Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
+        //Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+        Set<Field> tousLesHomeFields = getAllHomeFields();
+
+
+        for (Field field : copyGauche) {
+            if (tousLesHomeFields.contains(field)) {
+                switch (playerIndex) {
+                    case 0:
+                        if (field.x() < milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
+
+                    case 1:
+                        if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
+
+                    case 2:
+                        if (field.y() > boardSize && field.x() >= milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
+                }
+            }
+        }
+        return homeFieldsForPlayer;
     }
 
-    public Set<Field> getAllHomeFields(){
+    public Set<Field> getAllHomeFields() {
         Set<Field> allHomeFields = new HashSet<>();
         Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
         Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
@@ -147,17 +173,39 @@ public class BoardImpl implements Board {
     }
 
 
-    public boolean compareFields(Field field1, Field field2){
-        if (field1.x() == field2.x() && field1.y() == field2.y()){
-            return true;
-        }
-        else {
-            return false;
-        }
-    }
-
     public Set<Field> getTargetFieldsForPlayer(int playerIndex) {
-        return Set.of();
+        Set<Field> targetFieldsForPlayer = new HashSet<>();
+
+        //Triangle droit
+        Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+
+        for (Field field : copyDroit) {
+            switch (playerIndex) {
+
+                case 0:
+                    //Detrmine si le joueur 0 est en dehors de sa zone
+                    if (field.x() > milieuDuBoard) {
+                        targetFieldsForPlayer.add(field);
+                    }
+                    break;
+
+                case 1:
+                    //Detrmine si le joueur 1 est en dehors de sa zone
+                    if (field.y() > boardSize && field.x() <= milieuDuBoard) {
+                        targetFieldsForPlayer.add(field);
+                    }
+                    break;
+
+                case 2:
+                    //Determine si le joueur 2 est en dehors de sa zone
+                    if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+                        targetFieldsForPlayer.add(field);
+                    }
+                    break;
+            }
+        }
+
+        return targetFieldsForPlayer;
 
     }
 
@@ -165,7 +213,7 @@ public class BoardImpl implements Board {
         throw new RuntimeException("Not yet implemented");
     }
 
-    public Field getExtendedNeighbour(Field var1, Field var2){
+    public Field getExtendedNeighbour(Field var1, Field var2) {
         throw new RuntimeException("Not yet implemented");
     }
 }
