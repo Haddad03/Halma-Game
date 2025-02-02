@@ -13,6 +13,13 @@ import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 public class StarModelFactory implements ModelFactory{
 
     /**
+     * Constructeur par défaut du modèle Halma.
+     * Permet d'instancier la création de modèles.
+     */
+    public StarModelFactory() {
+        // Constructeur vide par défaut
+    }
+    /**
      * Crée un modèle de jeu Halma avec les dimensions et joueurs fournis.
      *
      * @param baseSize la taille de la base des joueurs.
