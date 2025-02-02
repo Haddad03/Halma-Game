@@ -31,6 +31,6 @@ replay_pid*
 #dossier idea et target
 
 .idea/
-.target/
+target/
 # End of https://www.toptal.com/developers/gitignore/api/java
 
