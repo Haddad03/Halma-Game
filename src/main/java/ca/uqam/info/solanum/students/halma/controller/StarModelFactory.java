@@ -5,8 +5,21 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelInitializationException;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 
+/**
+ * Crée un modèle de jeu Halma en étoile.
+ * Cette classe vérifie les paramètres avant d'initialiser un modèle valide.
+ */
 
 public class StarModelFactory implements ModelFactory{
+
+    /**
+     * Crée un modèle de jeu Halma avec les dimensions et joueurs fournis.
+     *
+     * @param baseSize la taille de la base des joueurs.
+     * @param players  les noms des joueurs (minimum 2).
+     * @return un modèle de jeu valide.
+     * @throws ModelInitializationException si la base est trop petite ou si le nombre de joueurs est incorrect.
+     */
     @Override
     public Model createModel(int baseSize, String[] players){
 

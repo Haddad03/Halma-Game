@@ -8,22 +8,36 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.Arrays;
 
-
+/**
+ * Modèle du jeu Halma.
+ * Gère l'état du jeu, les joueurs et leur progression.
+ */
 public class ModelImpl implements Model{
 
-    // Le plateau de jeu
+    /**
+     * Plateau du jeu.
+     */
     private final BoardImpl board;
 
-    // Les noms des joueurs
+    /**
+     * Liste des joueurs.
+     */
     private final String[] players;
 
-    // Index du joueur dont c'est le tour
+    /**
+     * Joueur en cours.
+     */
     private int currentPlayer;
 
     //L'ensemble des cases occupees par chaque joueur
     private final Set<Field>[] playerFields;
 
-
+    /**
+     * Constructeur du modèle.
+     *
+     * @param baseSize taille de la base des joueurs.
+     * @param players  noms des joueurs.
+     */
     public ModelImpl(int baseSize, String[] players) {
 
         this.players = players;
@@ -48,13 +62,23 @@ public class ModelImpl implements Model{
 
         return this.board;
     }
-
+    /**
+     * Retourne l’index du joueur actuel.
+     *
+     * @return index du joueur.
+     */
     @Override
     public int getCurrentPlayer() {
 
         return this.currentPlayer;
     }
-
+    /**
+     * Retourne les cases occupées par un joueur.
+     *
+     * @param playerIndex index du joueur.
+     * @return un ensemble de cases occupées.
+     * @throws IllegalArgumentException si l’index du joueur est invalide.
+     */
     @Override
     public Set<Field> getPlayerFields(int playerIndex) {
 

@@ -8,15 +8,36 @@ import java.util.Objects;
 import java.util.HashSet;
 import java.util.Set;
 
+/**
+ * Plateau de jeu Halma.
+ * Cette classe gère la structure et les zones de départ et d’arrivée des joueurs.
+ */
 public class BoardImpl implements Board {
 
+    /**
+     * Ensemble de toutes les cases du plateau.
+     */
     private Set<Field> allFields;
+    /**
+     * Taille totale du plateau.
+     */
     private int boardSize;
+    /**
+     * Taille de la base des joueurs.
+     */
     private int baseSize;
+    /**
+     * Position médiane du plateau.
+     */
     private int milieuDuBoard;
     private Set<Field> allFieldsTriangleGauche;
     private Set<Field> allFieldsTriangleDroit;
 
+    /**
+     * Constructeur du plateau.
+     *
+     * @param baseSize la taille de la base des joueurs.
+     */
     public BoardImpl(int baseSize) {
         this.baseSize = baseSize;
         this.boardSize = baseSize * 4 + 1;
@@ -43,7 +64,16 @@ public class BoardImpl implements Board {
 
     }
 
-
+    /**
+     * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
+     *
+     * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
+     * selon un motif spécifique, en fonction de la taille du plateau.
+     *
+     * @param tailleDuTriangleGauche la hauteur maximale du triangle gauche.
+     * @param size                   la taille de la base des joueurs.
+     * @param numClonne              l'index de la colonne en cours de traitement.
+     */
     void makeBoardbyColum(int tailleDuTriangleGauche, int size, int numClonne) {
         int verif = 0;
         int nbLigne = size * 6 + 1;
@@ -74,7 +104,16 @@ public class BoardImpl implements Board {
         }
     }
 
-
+    /**
+     * Génère le triangle droit du plateau de Halma.
+     *
+     * Cette méthode construit la partie droite de l’étoile, en ajoutant des cases
+     * à partir d’une certaine colonne et en respectant la symétrie du plateau.
+     *
+     * @param boardSize  la taille totale du plateau.
+     * @param Size       la taille de la base des joueurs.
+     * @param numClonne  l'index de la colonne en cours de traitement.
+     */
     void makeBoardbyColumBis(int boardSize, int Size, int numClonne) {
         int verif = 0;
         int nbLigne = Size * 6 + 1;
@@ -106,7 +145,12 @@ public class BoardImpl implements Board {
         }
     }
 
-
+    /**
+     * Échange les coordonnées X et Y de chaque case dans un ensemble donné.
+     *
+     * @param a l'ensemble des cases dont les coordonnées doivent être échangées.
+     * @return un nouvel ensemble avec les coordonnées échangées.
+     */
     public Set<Field> swapCoordinates(Set<Field> a) {
         Set<Field> swappedFields = new HashSet<>();
 
@@ -120,12 +164,21 @@ public class BoardImpl implements Board {
         return swappedFields;
     }
 
-
+    /**
+     * Retourne l'ensemble de toutes les cases du plateau de jeu.
+     *
+     * @return un ensemble immuable contenant toutes les cases du plateau.
+     */
     public Set<Field> getAllFields() {
         return Collections.unmodifiableSet(allFields);
     }
 
-
+    /**
+     * Renvoie les cases de départ d’un joueur.
+     *
+     * @param playerIndex l’index du joueur.
+     * @return un ensemble de cases correspondant à la zone de départ.
+     */
     public Set<Field> getHomeFieldsForPlayer(int playerIndex) {
 
         Set<Field> homeFieldsForPlayer = new HashSet<>();
@@ -159,7 +212,11 @@ public class BoardImpl implements Board {
         }
         return homeFieldsForPlayer;
     }
-
+    /**
+     * Retourne l'ensemble de toutes les cases correspondant aux zones de départ des joueurs.
+     *
+     * @return un ensemble contenant toutes les cases de départ des joueurs.
+     */
     public Set<Field> getAllHomeFields() {
         Set<Field> allHomeFields = new HashSet<>();
         Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
@@ -174,7 +231,12 @@ public class BoardImpl implements Board {
         return allHomeFields;
     }
 
-
+    /**
+     * Renvoie les cases cibles d’un joueur.
+     *
+     * @param playerIndex l’index du joueur.
+     * @return un ensemble de cases correspondant à la zone cible.
+     */
     public Set<Field> getTargetFieldsForPlayer(int playerIndex) {
         Set<Field> targetFieldsForPlayer = new HashSet<>();
         Set<Field> tousLesHomeFields = getAllHomeFields();
