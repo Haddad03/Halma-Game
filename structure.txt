@@ -1,0 +1,155 @@
+.
+├── README.md
+├── advanced-tests.txt
+├── basic-tests.txt
+├── compile.txt
+├── contributions.md
+├── javadoc.txt
+├── output-advanced-tests.txt
+├── output-basic-tests.txt
+├── pom.xml
+├── resultat-TP1.md
+├── src
+│   ├── main
+│   │   └── java
+│   │       └── ca
+│   │           └── uqam
+│   │               └── info
+│   │                   └── solanum
+│   │                       └── students
+│   │                           └── halma
+│   │                               ├── controller
+│   │                               │   └── StarModelFactory.java
+│   │                               ├── model
+│   │                               │   ├── BoardImpl.java
+│   │                               │   └── ModelImpl.java
+│   │                               └── view
+│   │                                   └── DefaultConsoleLauncher.java
+│   └── test
+│       └── java
+│           └── ca
+│               └── uqam
+│                   └── info
+│                       └── solanum
+│                           └── students
+│                               └── halma
+│                                   ├── controller
+│                                   │   └── StarModelFactoryTest.java
+│                                   └── model
+│                                       └── StarModelTest.java
+├── statsline.csv
+├── structure.txt
+└── target
+    ├── classes
+    │   └── ca
+    │       └── uqam
+    │           └── info
+    │               └── solanum
+    │                   └── students
+    │                       └── halma
+    │                           ├── controller
+    │                           │   └── StarModelFactory.class
+    │                           ├── model
+    │                           │   ├── BoardImpl.class
+    │                           │   └── ModelImpl.class
+    │                           └── view
+    │                               └── DefaultConsoleLauncher.class
+    ├── generated-sources
+    │   └── annotations
+    ├── generated-test-sources
+    │   └── test-annotations
+    ├── javadoc-bundle-options
+    │   └── javadoc-options-javadoc-resources.xml
+    ├── maven-javadoc-plugin-stale-data.txt
+    ├── maven-status
+    │   └── maven-compiler-plugin
+    │       ├── compile
+    │       │   └── default-compile
+    │       │       ├── createdFiles.lst
+    │       │       └── inputFiles.lst
+    │       └── testCompile
+    │           └── default-testCompile
+    │               ├── createdFiles.lst
+    │               └── inputFiles.lst
+    ├── site
+    │   └── docs
+    │       └── apidocs
+    │           ├── allclasses-index.html
+    │           ├── allpackages-index.html
+    │           ├── ca
+    │           │   └── uqam
+    │           │       └── info
+    │           │           └── solanum
+    │           │               └── students
+    │           │                   └── halma
+    │           │                       ├── controller
+    │           │                       │   ├── StarModelFactory.html
+    │           │                       │   ├── class-use
+    │           │                       │   │   └── StarModelFactory.html
+    │           │                       │   ├── package-summary.html
+    │           │                       │   ├── package-tree.html
+    │           │                       │   └── package-use.html
+    │           │                       ├── model
+    │           │                       │   ├── BoardImpl.html
+    │           │                       │   ├── ModelImpl.html
+    │           │                       │   ├── class-use
+    │           │                       │   │   ├── BoardImpl.html
+    │           │                       │   │   └── ModelImpl.html
+    │           │                       │   ├── package-summary.html
+    │           │                       │   ├── package-tree.html
+    │           │                       │   └── package-use.html
+    │           │                       └── view
+    │           │                           ├── DefaultConsoleLauncher.html
+    │           │                           ├── class-use
+    │           │                           │   └── DefaultConsoleLauncher.html
+    │           │                           ├── package-summary.html
+    │           │                           ├── package-tree.html
+    │           │                           └── package-use.html
+    │           ├── element-list
+    │           ├── help-doc.html
+    │           ├── index-all.html
+    │           ├── index.html
+    │           ├── legal
+    │           │   ├── COPYRIGHT
+    │           │   ├── LICENSE
+    │           │   ├── jquery.md
+    │           │   └── jqueryUI.md
+    │           ├── member-search-index.js
+    │           ├── module-search-index.js
+    │           ├── overview-summary.html
+    │           ├── overview-tree.html
+    │           ├── package-search-index.js
+    │           ├── resource-files
+    │           │   ├── copy.svg
+    │           │   ├── glass.png
+    │           │   ├── jquery-ui.min.css
+    │           │   ├── link.svg
+    │           │   ├── stylesheet.css
+    │           │   └── x.png
+    │           ├── script-files
+    │           │   ├── jquery-3.6.1.min.js
+    │           │   ├── jquery-ui.min.js
+    │           │   ├── script.js
+    │           │   ├── search-page.js
+    │           │   └── search.js
+    │           ├── search.html
+    │           ├── tag-search-index.js
+    │           └── type-search-index.js
+    ├── surefire-reports
+    │   ├── TEST-ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest.xml
+    │   ├── TEST-ca.uqam.info.solanum.students.halma.model.StarModelTest.xml
+    │   ├── ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest.txt
+    │   └── ca.uqam.info.solanum.students.halma.model.StarModelTest.txt
+    └── test-classes
+        └── ca
+            └── uqam
+                └── info
+                    └── solanum
+                        └── students
+                            └── halma
+                                ├── controller
+                                │   └── StarModelFactoryTest.class
+                                └── model
+                                    └── StarModelTest.class
+
+73 directories, 80 files

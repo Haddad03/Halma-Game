@@ -1,0 +1,12 @@
+PASS: StarModelFactoryTest testModelCreation => mvn -Dtest="StarModelFactoryTest#testModelCreation" test
+PASS: StarModelFactoryTest createModelWithMinimumPlayers => mvn -Dtest="StarModelFactoryTest#createModelWithMinimumPlayers" test
+PASS: StarModelFactoryTest testMinimalStarFieldPositions => mvn -Dtest="StarModelFactoryTest#testMinimalStarFieldPositions" test
+PASS: StarModelFactoryTest testDefaultStarFieldPositions => mvn -Dtest="StarModelFactoryTest#testDefaultStarFieldPositions" test
+PASS: StarModelFactoryTest testMinimalBasePositions => mvn -Dtest="StarModelFactoryTest#testMinimalBasePositions" test
+PASS: StarModelFactoryTest testMinimalStarFigurePositions => mvn -Dtest="StarModelFactoryTest#testMinimalStarFigurePositions" test
+PASS: StarModelTest getModel => mvn -Dtest="StarModelTest#getModel" test
+PASS: StarModelTest getModelForMinimalImplementingShape => mvn -Dtest="StarModelTest#getModelForMinimalImplementingShape" test
+PASS: StarModelTest getModelForDefaultImplementingShape => mvn -Dtest="StarModelTest#getModelForDefaultImplementingShape" test
+PASS: StarModelTest testModelEquals => mvn -Dtest="StarModelTest#testModelEquals" test
+PASS: StarModelTest testModelPlayerFieldsUnmodifiable => mvn -Dtest="StarModelTest#testModelPlayerFieldsUnmodifiable" test
+PASS: StarModelTest testBoardFieldsImmutable => mvn -Dtest="StarModelTest#testBoardFieldsImmutable" test

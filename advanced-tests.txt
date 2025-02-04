@@ -1,0 +1,5 @@
+PASS: StarModelFactoryTest testDefaultBasePositions => mvn -Dtest="StarModelFactoryTest#testDefaultBasePositions" test
+PASS: StarModelFactoryTest testDefaultStarFigurePositions => mvn -Dtest="StarModelFactoryTest#testDefaultStarFigurePositions" test
+PASS: StarModelFactoryTest testBaseSizeThreeStarFieldPositions => mvn -Dtest="StarModelFactoryTest#testBaseSizeThreeStarFieldPositions" test
+FAIL: StarModelTest testPlayersUnmodifiable => mvn -Dtest="StarModelTest#testPlayersUnmodifiable" test
+FAIL: StarModelTest testHomeZonesUnmodifiable => mvn -Dtest="StarModelTest#testHomeZonesUnmodifiable" test
