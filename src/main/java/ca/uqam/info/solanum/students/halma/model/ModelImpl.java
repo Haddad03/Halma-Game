@@ -1,8 +1,13 @@
 package ca.uqam.info.solanum.students.halma.model;
 
-import ca.uqam.info.solanum.inf2050.f24halma.model.*;
-import java.time.temporal.ChronoUnit;
-import java.util.*;
+import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
+import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
+import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
+import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Modèle du jeu Halma.
@@ -19,14 +24,12 @@ public class ModelImpl implements Model {
    * Liste des joueurs.
    */
   private final String[] players;
-
+  //L'ensemble des cases occupees par chaque joueur
+  private final Set<Field>[] playerFields;
   /**
    * Joueur en cours.
    */
   private int currentPlayer;
-
-  //L'ensemble des cases occupees par chaque joueur
-  private final Set<Field>[] playerFields;
 
   /**
    * Constructeur du modèle.
@@ -70,6 +73,13 @@ public class ModelImpl implements Model {
     return this.currentPlayer;
   }
 
+  public void setCurrentPlayer(int playerIndex) {
+    if (playerIndex < 0 || playerIndex >= players.length) {
+      throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
+    }
+    this.currentPlayer = playerIndex;
+  }
+
   /**
    * Retourne les cases occupées par un joueur.
    *
@@ -90,7 +100,6 @@ public class ModelImpl implements Model {
   public String[] getPlayerNames() {
     return Arrays.copyOf(players, players.length);
   }
-
 
   @Override
   public boolean isClear(Field field) throws FieldException {
@@ -137,15 +146,7 @@ public class ModelImpl implements Model {
         return false;  // Si les ensembles de cases occupées ne sont pas égaux
       }
     }
-
     return true;
-  }
-
-  public void setCurrentPlayer(int playerIndex) {
-    if (playerIndex < 0 || playerIndex >= players.length) {
-      throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
-    }
-    this.currentPlayer = playerIndex;
   }
 
   public void occupyField(int playerIndex, Field field) throws FieldException {

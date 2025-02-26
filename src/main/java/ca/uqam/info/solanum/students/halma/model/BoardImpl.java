@@ -2,10 +2,9 @@ package ca.uqam.info.solanum.students.halma.model;
 
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
-
 import java.util.Collections;
-import java.util.Objects;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -276,7 +275,24 @@ public class BoardImpl implements Board {
   }
 
   public Set<Field> getNeighbours(Field field) {
-    throw new RuntimeException("Not yet implemented");
+    Set<Field> neighbours = new HashSet<>();
+    for (Field field1 : allFields) {
+      if ((field1.x() == field.x() + 1) &&
+          ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+        neighbours.add(field1);
+      } else {
+        if ((field1.x() == field.x() - 1) &&
+            ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+          neighbours.add(field1);
+        } else {
+          if ((field1.x() == field.x()) &&
+              ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
+            neighbours.add(field1);
+          }
+        }
+      }
+    }
+    return Collections.unmodifiableSet(neighbours);
   }
 
   public Field getExtendedNeighbour(Field var1, Field var2) {
