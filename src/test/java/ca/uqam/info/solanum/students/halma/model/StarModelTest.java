@@ -16,11 +16,12 @@ public class StarModelTest extends AbstractModelTest {
 
     // TODO: Provide new Model object, using factory (your implementation).
     // Example (your factory /model constructor may be different)
+    //
     //return new StarModelFactory().createModel(baseSize, new String[] {"Max", "Ryan", "Quentin"});
     String[] players = {"Max", "Maram", "Roman"};
     StarModelFactory factory = new StarModelFactory();
     return factory.createModel(baseSize, players);
-     // return null;
+
   }
 
 }
