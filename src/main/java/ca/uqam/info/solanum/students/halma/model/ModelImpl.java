@@ -3,6 +3,7 @@ package ca.uqam.info.solanum.students.halma.model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
+import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import java.util.Arrays;
 import java.util.Collections;
@@ -73,12 +74,12 @@ public class ModelImpl implements Model {
     return this.currentPlayer;
   }
 
-  public void setCurrentPlayer(int playerIndex) {
-    if (playerIndex < 0 || playerIndex >= players.length) {
-      throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
+    public void setCurrentPlayer(int playerIndex) throws ModelAccessConsistencyException {
+      if (playerIndex < 0 || playerIndex >= players.length) {
+        throw new ModelAccessConsistencyException("Index du joueur invalide : " + playerIndex);
+      }
+      this.currentPlayer = playerIndex;
     }
-    this.currentPlayer = playerIndex;
-  }
 
   /**
    * Retourne les cases occupées par un joueur.
@@ -162,18 +163,23 @@ public class ModelImpl implements Model {
     playerFields[playerIndex].add(field);
   }
 
-  public void clearField(Field field) throws FieldException {
+  public void clearField(Field field) throws ModelAccessConsistencyException {
+    if (field == null) {
+      throw new IllegalArgumentException("Le champ ne peut pas être null.");
+    }
+
     boolean isFieldOccupied = false;
 
     for (int i = 0; i < playerFields.length; i++) {
       if (playerFields[i].contains(field)) {
         playerFields[i].remove(field);
         isFieldOccupied = true;
+        break;
       }
     }
 
     if (!isFieldOccupied) {
-      throw new FieldException("La case spécifiée n'est pas occupée.");
+      throw new ModelAccessConsistencyException("La case spécifiée n'est pas occupée.");
     }
   }
 }

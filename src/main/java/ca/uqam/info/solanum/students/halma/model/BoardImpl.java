@@ -2,6 +2,8 @@ package ca.uqam.info.solanum.students.halma.model;
 
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
+import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
+
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Objects;
@@ -13,331 +15,342 @@ import java.util.Set;
  */
 public class BoardImpl implements Board {
 
-  /**
-   * Ensemble de toutes les cases du plateau.
-   */
-  private Set<Field> allFields;
-  /**
-   * Taille totale du plateau.
-   */
-  private int boardSize;
-  /**
-   * Taille de la base des joueurs.
-   */
-  private int baseSize;
-  /**
-   * Position médiane du plateau.
-   */
-  private int milieuDuBoard;
-  private Set<Field> allFieldsTriangleGauche;
-  private Set<Field> allFieldsTriangleDroit;
+    /**
+     * Ensemble de toutes les cases du plateau.
+     */
+    private Set<Field> allFields;
+    /**
+     * Taille totale du plateau.
+     */
+    private int boardSize;
+    /**
+     * Taille de la base des joueurs.
+     */
+    private int baseSize;
+    /**
+     * Position médiane du plateau.
+     */
+    private int milieuDuBoard;
+    private Set<Field> allFieldsTriangleGauche;
+    private Set<Field> allFieldsTriangleDroit;
 
-  /**
-   * Constructeur du plateau.
-   *
-   * @param baseSize la taille de la base des joueurs.
-   */
-  public BoardImpl(int baseSize) {
-    this.baseSize = baseSize;
-    this.boardSize = baseSize * 4 + 1;
-    int tailleDuTriangleGauche = 3 * baseSize + 1;
-    this.milieuDuBoard = baseSize * 2 + 1;
+    /**
+     * Constructeur du plateau.
+     *
+     * @param baseSize la taille de la base des joueurs.
+     */
+    public BoardImpl(int baseSize) {
+        this.baseSize = baseSize;
+        this.boardSize = baseSize * 4 + 1;
+        int tailleDuTriangleGauche = 3 * baseSize + 1;
+        this.milieuDuBoard = baseSize * 2 + 1;
 
-    allFields = new HashSet<>();
-    allFieldsTriangleGauche = new HashSet<>();
-    allFieldsTriangleDroit = new HashSet<>();
+        allFields = new HashSet<>();
+        allFieldsTriangleGauche = new HashSet<>();
+        allFieldsTriangleDroit = new HashSet<>();
 
-    for (int j = 0; j < tailleDuTriangleGauche; j++) {
-      makeBoardbyColum(tailleDuTriangleGauche, baseSize, j);
-    }
-    allFieldsTriangleGauche = swapCoordinates(allFieldsTriangleGauche);
-
-    for (int k = baseSize; k < boardSize; k++) {
-      makeBoardbyColumBis(boardSize, baseSize, k);
-    }
-    allFieldsTriangleDroit = swapCoordinates(allFieldsTriangleDroit);
-
-    allFields.addAll(allFieldsTriangleGauche);
-    allFields.addAll(allFieldsTriangleDroit);
-
-
-  }
-
-  /**
-   * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
-   * <p>
-   * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
-   * selon un motif spécifique, en fonction de la taille du plateau.
-   *
-   * @param tailleDuTriangleGauche la hauteur maximale du triangle gauche.
-   * @param size                   la taille de la base des joueurs.
-   * @param numClonne              l'index de la colonne en cours de traitement.
-   */
-  void makeBoardbyColum(int tailleDuTriangleGauche, int size, int numClonne) {
-    int verif = 0;
-    int nbLigne = size * 6 + 1;
-
-    for (int i = 0; i < nbLigne; i++) {
-      if (numClonne == 0) {
-        if (i == nbLigne / 2) {
-          allFieldsTriangleGauche.add(new Field(i, numClonne));
+        for (int j = 0; j < tailleDuTriangleGauche; j++) {
+            makeBoardbyColum(tailleDuTriangleGauche, baseSize, j);
         }
-      } else {
-        if (numClonne == tailleDuTriangleGauche) {
-          if (i % 2 == 0) {
-            allFieldsTriangleGauche.add(new Field(i, numClonne));
-          }
-        } else {
-          if (i > nbLigne / 2 - numClonne && i < nbLigne / 2 + numClonne) {
-            if (verif % 2 != 0) {
-              allFieldsTriangleGauche.add(new Field(i, numClonne));
-            }
-            verif++;
-          } else {
-            if ((i == nbLigne / 2 - numClonne) || (i == nbLigne / 2 + numClonne)) {
-              allFieldsTriangleGauche.add(new Field(i, numClonne));
-            }
-          }
+        allFieldsTriangleGauche = swapCoordinates(allFieldsTriangleGauche);
+
+        for (int k = baseSize; k < boardSize; k++) {
+            makeBoardbyColumBis(boardSize, baseSize, k);
         }
-      }
+        allFieldsTriangleDroit = swapCoordinates(allFieldsTriangleDroit);
+
+        allFields.addAll(allFieldsTriangleGauche);
+        allFields.addAll(allFieldsTriangleDroit);
+
+
     }
-  }
 
-  /**
-   * Génère le triangle droit du plateau de Halma.
-   * <p>
-   * Cette méthode construit la partie droite de l’étoile, en ajoutant des cases
-   * à partir d’une certaine colonne et en respectant la symétrie du plateau.
-   *
-   * @param boardSize la taille totale du plateau.
-   * @param Size      la taille de la base des joueurs.
-   * @param numClonne l'index de la colonne en cours de traitement.
-   */
-  void makeBoardbyColumBis(int boardSize, int Size, int numClonne) {
-    int verif = 0;
-    int nbLigne = Size * 6 + 1;
+    /**
+     * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
+     * <p>
+     * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
+     * selon un motif spécifique, en fonction de la taille du plateau.
+     *
+     * @param tailleDuTriangleGauche la hauteur maximale du triangle gauche.
+     * @param size                   la taille de la base des joueurs.
+     * @param numClonne              l'index de la colonne en cours de traitement.
+     */
+    void makeBoardbyColum(int tailleDuTriangleGauche, int size, int numClonne) {
+        int verif = 0;
+        int nbLigne = size * 6 + 1;
 
-    for (int i = 0; i < nbLigne; i++) {
-      if (numClonne == boardSize - 1) {
-        if (i == nbLigne / 2) {
-          allFieldsTriangleDroit.add(new Field(i, numClonne));
+        for (int i = 0; i < nbLigne; i++) {
+            if (numClonne == 0) {
+                if (i == nbLigne / 2) {
+                    allFieldsTriangleGauche.add(new Field(i, numClonne));
+                }
+            } else {
+                if (numClonne == tailleDuTriangleGauche) {
+                    if (i % 2 == 0) {
+                        allFieldsTriangleGauche.add(new Field(i, numClonne));
+                    }
+                } else {
+                    if (i > nbLigne / 2 - numClonne && i < nbLigne / 2 + numClonne) {
+                        if (verif % 2 != 0) {
+                            allFieldsTriangleGauche.add(new Field(i, numClonne));
+                        }
+                        verif++;
+                    } else {
+                        if ((i == nbLigne / 2 - numClonne) || (i == nbLigne / 2 + numClonne)) {
+                            allFieldsTriangleGauche.add(new Field(i, numClonne));
+                        }
+                    }
+                }
+            }
         }
-      } else {
-        if (numClonne == Size) {
-          if (i % 2 == 0) {
-            allFieldsTriangleDroit.add(new Field(i, numClonne));
-          }
-        } else {
-          if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) &&
-              (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
+    }
 
-            if (verif % 2 != 0) {
-              allFieldsTriangleDroit.add(new Field(i, numClonne));
+    /**
+     * Génère le triangle droit du plateau de Halma.
+     * <p>
+     * Cette méthode construit la partie droite de l’étoile, en ajoutant des cases
+     * à partir d’une certaine colonne et en respectant la symétrie du plateau.
+     *
+     * @param boardSize la taille totale du plateau.
+     * @param Size      la taille de la base des joueurs.
+     * @param numClonne l'index de la colonne en cours de traitement.
+     */
+    void makeBoardbyColumBis(int boardSize, int Size, int numClonne) {
+        int verif = 0;
+        int nbLigne = Size * 6 + 1;
+
+        for (int i = 0; i < nbLigne; i++) {
+            if (numClonne == boardSize - 1) {
+                if (i == nbLigne / 2) {
+                    allFieldsTriangleDroit.add(new Field(i, numClonne));
+                }
+            } else {
+                if (numClonne == Size) {
+                    if (i % 2 == 0) {
+                        allFieldsTriangleDroit.add(new Field(i, numClonne));
+                    }
+                } else {
+                    if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) &&
+                            (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
+
+                        if (verif % 2 != 0) {
+                            allFieldsTriangleDroit.add(new Field(i, numClonne));
+                        }
+                        verif++;
+                    } else {
+                        if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) ||
+                                (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
+                            allFieldsTriangleDroit.add(new Field(i, numClonne));
+                        }
+                    }
+                }
             }
-            verif++;
-          } else {
-            if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) ||
-                (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
-              allFieldsTriangleDroit.add(new Field(i, numClonne));
-            }
-          }
         }
-      }
-    }
-  }
-
-  /**
-   * Échange les coordonnées X et Y de chaque case dans un ensemble donné.
-   *
-   * @param a l'ensemble des cases dont les coordonnées doivent être échangées.
-   * @return un nouvel ensemble avec les coordonnées échangées.
-   */
-  public Set<Field> swapCoordinates(Set<Field> a) {
-    Set<Field> swappedFields = new HashSet<>();
-
-    for (Field field : a) {
-      int x = field.x();
-      int y = field.y();
-      Field swappedField = new Field(y, x);
-      swappedFields.add(swappedField);
     }
 
-    return swappedFields;
-  }
+    /**
+     * Échange les coordonnées X et Y de chaque case dans un ensemble donné.
+     *
+     * @param a l'ensemble des cases dont les coordonnées doivent être échangées.
+     * @return un nouvel ensemble avec les coordonnées échangées.
+     */
+    public Set<Field> swapCoordinates(Set<Field> a) {
+        Set<Field> swappedFields = new HashSet<>();
 
-  /**
-   * Retourne l'ensemble de toutes les cases du plateau de jeu.
-   *
-   * @return un ensemble immuable contenant toutes les cases du plateau.
-   */
-  public Set<Field> getAllFields() {
-    return Collections.unmodifiableSet(allFields);
-  }
-
-  /**
-   * Renvoie les cases de départ d’un joueur.
-   *
-   * @param playerIndex l’index du joueur.
-   * @return un ensemble de cases correspondant à la zone de départ.
-   */
-  public Set<Field> getHomeFieldsForPlayer(int playerIndex) {
-
-    Set<Field> homeFieldsForPlayer = new HashSet<>();
-    Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
-    //Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
-    Set<Field> tousLesHomeFields = getAllHomeFields();
-
-
-    for (Field field : copyGauche) {
-      if (tousLesHomeFields.contains(field)) {
-        switch (playerIndex) {
-          case 0:
-            if (field.x() < milieuDuBoard) {
-              homeFieldsForPlayer.add(field);
-            }
-            break;
-
-          case 1:
-            if (field.y() < boardSize && field.x() >= milieuDuBoard) {
-              homeFieldsForPlayer.add(field);
-            }
-            break;
-
-          case 2:
-            if (field.y() > boardSize && field.x() >= milieuDuBoard) {
-              homeFieldsForPlayer.add(field);
-            }
-            break;
+        for (Field field : a) {
+            int x = field.x();
+            int y = field.y();
+            Field swappedField = new Field(y, x);
+            swappedFields.add(swappedField);
         }
-      }
+
+        return swappedFields;
     }
-    return homeFieldsForPlayer;
-  }
 
-  /**
-   * Retourne l'ensemble de toutes les cases correspondant aux zones de départ des joueurs.
-   *
-   * @return un ensemble contenant toutes les cases de départ des joueurs.
-   */
-  public Set<Field> getAllHomeFields() {
-    Set<Field> allHomeFields = new HashSet<>();
-    Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
-    Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+    /**
+     * Retourne l'ensemble de toutes les cases du plateau de jeu.
+     *
+     * @return un ensemble immuable contenant toutes les cases du plateau.
+     */
+    public Set<Field> getAllFields() {
+        return Collections.unmodifiableSet(allFields);
+    }
 
-    copyGauche.removeAll(allFieldsTriangleDroit);
-    copyDroit.removeAll(allFieldsTriangleGauche);
+    /**
+     * Renvoie les cases de départ d’un joueur.
+     *
+     * @param playerIndex l’index du joueur.
+     * @return un ensemble de cases correspondant à la zone de départ.
+     */
+    public Set<Field> getHomeFieldsForPlayer(int playerIndex) {
 
-    allHomeFields.addAll(copyGauche);
-    allHomeFields.addAll(copyDroit);
+        Set<Field> homeFieldsForPlayer = new HashSet<>();
+        Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
+        //Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+        Set<Field> tousLesHomeFields = getAllHomeFields();
 
-    return Collections.unmodifiableSet(allHomeFields);
-  }
 
-  /**
-   * Renvoie les cases cibles d’un joueur.
-   *
-   * @param playerIndex l’index du joueur.
-   * @return un ensemble de cases correspondant à la zone cible.
-   */
-  public Set<Field> getTargetFieldsForPlayer(int playerIndex) {
-    Set<Field> targetFieldsForPlayer = new HashSet<>();
-    Set<Field> tousLesHomeFields = getAllHomeFields();
-    //Triangle droit
-    Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+        for (Field field : copyGauche) {
+            if (tousLesHomeFields.contains(field)) {
+                switch (playerIndex) {
+                    case 0:
+                        if (field.x() < milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
 
-    for (Field field : copyDroit) {
-      if (tousLesHomeFields.contains(field)) {
-        switch (playerIndex) {
-          case 0:
-            //Determine si le joueur 0 est en dehors de sa zone
-            if (field.x() > milieuDuBoard) {
-              targetFieldsForPlayer.add(field);
+                    case 1:
+                        if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
+
+                    case 2:
+                        if (field.y() > boardSize && field.x() >= milieuDuBoard) {
+                            homeFieldsForPlayer.add(field);
+                        }
+                        break;
+                }
             }
-            break;
-
-          case 1:
-            //Detrmine si le joueur 1 est en dehors de sa zone
-            if (field.y() > boardSize && field.x() <= milieuDuBoard) {
-              targetFieldsForPlayer.add(field);
-            }
-            break;
-
-          case 2:
-            //Determine si le joueur 2 est en dehors de sa zone
-            if (field.y() < boardSize && field.x() >= milieuDuBoard) {
-              targetFieldsForPlayer.add(field);
-            }
-            break;
         }
-      }
+        return homeFieldsForPlayer;
     }
-    return targetFieldsForPlayer;
-  }
 
-  public Set<Field> getNeighbours(Field field) {
-    Set<Field> neighbours = new HashSet<>();
-    for (Field field1 : allFields) {
-      if ((field1.x() == field.x() + 1) &&
-          ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
-        neighbours.add(field1);
-      } else {
-        if ((field1.x() == field.x() - 1) &&
-            ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
-          neighbours.add(field1);
-        } else {
-          if ((field1.x() == field.x()) &&
-              ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
-            neighbours.add(field1);
-          }
+    /**
+     * Retourne l'ensemble de toutes les cases correspondant aux zones de départ des joueurs.
+     *
+     * @return un ensemble contenant toutes les cases de départ des joueurs.
+     */
+    public Set<Field> getAllHomeFields() {
+        Set<Field> allHomeFields = new HashSet<>();
+        Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
+        Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+
+        copyGauche.removeAll(allFieldsTriangleDroit);
+        copyDroit.removeAll(allFieldsTriangleGauche);
+
+        allHomeFields.addAll(copyGauche);
+        allHomeFields.addAll(copyDroit);
+
+        return Collections.unmodifiableSet(allHomeFields);
+    }
+
+    /**
+     * Renvoie les cases cibles d’un joueur.
+     *
+     * @param playerIndex l’index du joueur.
+     * @return un ensemble de cases correspondant à la zone cible.
+     */
+    public Set<Field> getTargetFieldsForPlayer(int playerIndex) {
+        Set<Field> targetFieldsForPlayer = new HashSet<>();
+        Set<Field> tousLesHomeFields = getAllHomeFields();
+        //Triangle droit
+        Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+
+        for (Field field : copyDroit) {
+            if (tousLesHomeFields.contains(field)) {
+                switch (playerIndex) {
+                    case 0:
+                        //Determine si le joueur 0 est en dehors de sa zone
+                        if (field.x() > milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
+
+                    case 1:
+                        //Detrmine si le joueur 1 est en dehors de sa zone
+                        if (field.y() > boardSize && field.x() <= milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
+
+                    case 2:
+                        //Determine si le joueur 2 est en dehors de sa zone
+                        if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+                            targetFieldsForPlayer.add(field);
+                        }
+                        break;
+                }
+            }
         }
-      }
-    }
-    return Collections.unmodifiableSet(neighbours);
-  }
-
-  public Field getExtendedNeighbour(Field var1, Field var2) {
-    throw new RuntimeException("Not yet implemented");
-  }
-
-
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
+        return targetFieldsForPlayer;
     }
 
-    BoardImpl boardImpl = (BoardImpl) o;
-
-    if (boardSize != boardImpl.boardSize) {
-      return false;
-    }
-    if (baseSize != boardImpl.baseSize) {
-      return false;
-    }
-    if (milieuDuBoard != boardImpl.milieuDuBoard) {
-      return false;
-    }
-
-    // Comparer les ensembles de Field
-    if (!Objects.equals(allFields, boardImpl.allFields)) {
-      return false;
-    }
-    if (!Objects.equals(allFieldsTriangleGauche, boardImpl.allFieldsTriangleGauche)) {
-      return false;
-    }
-    if (!Objects.equals(allFieldsTriangleDroit, boardImpl.allFieldsTriangleDroit)) {
-      return false;
+    public Set<Field> getNeighbours(Field field) {
+        Set<Field> neighbours = new HashSet<>();
+        for (Field field1 : allFields) {
+            if ((field1.x() == field.x() + 1) &&
+                    ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+                neighbours.add(field1);
+            } else {
+                if ((field1.x() == field.x() - 1) &&
+                        ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+                    neighbours.add(field1);
+                } else {
+                    if ((field1.x() == field.x()) &&
+                            ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
+                        neighbours.add(field1);
+                    }
+                }
+            }
+        }
+        return Collections.unmodifiableSet(neighbours);
     }
 
-    return true;
-  }
+    public Field getExtendedNeighbour(Field var1, Field var2) {
+        if (var1 == null || var2 == null) {
+            throw new IllegalArgumentException("Les champs ne peuvent pas être null.");
+        }
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(allFields, boardSize, baseSize, milieuDuBoard, allFieldsTriangleGauche,
-        allFieldsTriangleDroit);
-  }
+        int newX = var2.x() + (var2.x() - var1.x());
+        int newY = var2.y() + (var2.y() - var1.y());
+
+        Field extendedField = new Field(newX, newY);
+
+        if (allFields.contains(extendedField)) {
+            return extendedField;
+        }
+        return null;
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+
+        BoardImpl boardImpl = (BoardImpl) o;
+
+        if (boardSize != boardImpl.boardSize) {
+            return false;
+        }
+        if (baseSize != boardImpl.baseSize) {
+            return false;
+        }
+        if (milieuDuBoard != boardImpl.milieuDuBoard) {
+            return false;
+        }
+
+        // Comparer les ensembles de Field
+        if (!Objects.equals(allFields, boardImpl.allFields)) {
+            return false;
+        }
+        if (!Objects.equals(allFieldsTriangleGauche, boardImpl.allFieldsTriangleGauche)) {
+            return false;
+        }
+        if (!Objects.equals(allFieldsTriangleDroit, boardImpl.allFieldsTriangleDroit)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(allFields, boardSize, baseSize, milieuDuBoard, allFieldsTriangleGauche,
+                allFieldsTriangleDroit);
+    }
 }
