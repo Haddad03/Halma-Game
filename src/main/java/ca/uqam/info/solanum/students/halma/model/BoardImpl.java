@@ -297,22 +297,91 @@ public class BoardImpl implements Board {
         return Collections.unmodifiableSet(neighbours);
     }
 
-    public Field getExtendedNeighbour(Field var1, Field var2) {
-        if (var1 == null || var2 == null) {
+//@Override
+//public Field getExtendedNeighbour(Field var1, Field var2) throws FieldException {
+//    // Vérifier si var1 et var2 sont valides
+//    if (var1 == null || var2 == null) {
+//        throw new FieldException("Les champs ne peuvent pas être null.");
+//    }
+//
+//    if (!allFields.contains(var1)) {
+//        throw new FieldException("var1 n'est pas une case valide du plateau.");
+//    }
+//
+//    if (!getNeighbours(var1).contains(var2)) {
+//        throw new FieldException("var2 doit être un voisin direct de var1.");
+//    }
+//
+//    // Déterminer le déplacement entre var1 et var2
+//    int deltaX = var2.x() - var1.x();
+//    int deltaY = var2.y() - var1.y();
+//
+//    // Calcul du voisin étendu en appliquant le même déplacement
+//    int newX = var2.x() + deltaX;
+//    int newY = var2.y() + deltaY;
+//    Field extendedField = new Field(newX, newY);
+//
+//    // Vérifier si la case est sur le plateau
+//    if (!allFields.contains(extendedField)) {
+//        return null; // Retourne null si hors des limites
+//    }
+//
+//    return extendedField;
+//}
+    /**
+     * Renvoie le champ prolonge qui est entre origin et neighbour.
+     *
+     * @param origin le champ d'origine.
+     * @param neighbour le champ voisin au champ d'origine.
+     * @return le champ qui se trouve de origin a neighbour.
+     *
+     */
+    //code de Anis
+    public Field getExtendedNeighbour(Field origin, Field neighbour) {
+        //Verification des parametres
+        if (origin == null || neighbour == null) {
             throw new IllegalArgumentException("Les champs ne peuvent pas être null.");
         }
 
-        int newX = var2.x() + (var2.x() - var1.x());
-        int newY = var2.y() + (var2.y() - var1.y());
+        //Leve une exception si 'neighbour' n'est pas un voisin de 'origin'
+        if (!getNeighbours(neighbour).contains(origin)) {
+            throw new FieldException("Le champ 'neighbour' n'est pas voisin de 'origin' ");
+        }
 
-        Field extendedField = new Field(newX, newY);
+        //Leve une exception si 'neighbour' n'est pas un voisin de 'origin'
+        if (!getNeighbours(origin).contains(neighbour)) {
+            throw new FieldException("Le champ n'est pas valide.");
+        }
 
+        //Verifie que 'origin' est sur le plateau
+        if (!allFields.contains(origin)) {
+            throw new FieldException("Le champ d'origine n'est pas valide.");
+        }
+
+        //Verifie que 'neighbour' est sur le plateau
+        if (!allFields.contains(neighbour)) {
+            throw new FieldException("Le champ n'est pas valide.");
+        }
+
+
+        //Determine la direction du deplacement entre origin et neighbour
+        int newX = neighbour.x() - origin.x();
+        int newY = neighbour.y() - origin.y();
+
+        //Calcul du champ prolonge
+        int extendedX = neighbour.x() + newX;
+        int extendedY = neighbour.y() + newY;
+
+        Field extendedField = new Field(extendedX, extendedY);
+
+        //Verifie su la case 'extendedField' est sur le plateau
         if (allFields.contains(extendedField)) {
             return extendedField;
         }
         return null;
     }
-    
+
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
