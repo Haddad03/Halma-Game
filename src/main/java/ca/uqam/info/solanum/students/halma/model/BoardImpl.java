@@ -67,7 +67,7 @@ public class BoardImpl implements Board {
 
     /**
      * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
-     *
+     * <p>
      * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
      * selon un motif spécifique, en fonction de la taille du plateau.
      *
@@ -130,16 +130,14 @@ public class BoardImpl implements Board {
                         allFieldsTriangleDroit.add(new Field(i, numClonne));
                     }
                 } else {
-                    if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) &&
-                            (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
+                    if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) && (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
 
                         if (verif % 2 != 0) {
                             allFieldsTriangleDroit.add(new Field(i, numClonne));
                         }
                         verif++;
                     } else {
-                        if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) ||
-                                (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
+                        if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) || (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
                             allFieldsTriangleDroit.add(new Field(i, numClonne));
                         }
                     }
@@ -275,6 +273,7 @@ public class BoardImpl implements Board {
         }
         return targetFieldsForPlayer;
     }
+
     /**
      * Retourne les voisins directs d'une case sur le plateau de jeu.
      *
@@ -283,22 +282,18 @@ public class BoardImpl implements Board {
      * @throws FieldException Si la case donnée n'existe pas sur le plateau.
      */
     public Set<Field> getNeighbours(Field field) {
-
         if (!allFields.contains(field)) {
             throw new FieldException("Le champ " + field + " n'est pas valide");
         }
         Set<Field> neighbours = new HashSet<>();
         for (Field field1 : allFields) {
-            if ((field1.x() == field.x() + 1) &&
-                    ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+            if ((field1.x() == field.x() + 1) && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
                 neighbours.add(field1);
             } else {
-                if ((field1.x() == field.x() - 1) &&
-                        ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+                if ((field1.x() == field.x() - 1) && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
                     neighbours.add(field1);
                 } else {
-                    if ((field1.x() == field.x()) &&
-                            ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
+                    if ((field1.x() == field.x()) && ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
                         neighbours.add(field1);
                     }
                 }
@@ -310,10 +305,9 @@ public class BoardImpl implements Board {
     /**
      * Renvoie le champ prolonge qui est entre origin et neighbour.
      *
-     * @param origin le champ d'origine.
+     * @param origin    le champ d'origine.
      * @param neighbour le champ voisin au champ d'origine.
      * @return le champ qui se trouve de origin a neighbour.
-     *
      */
 
     public Field getExtendedNeighbour(Field origin, Field neighbour) {
@@ -396,7 +390,6 @@ public class BoardImpl implements Board {
 
     @Override
     public int hashCode() {
-        return Objects.hash(allFields, boardSize, baseSize, milieuDuBoard, allFieldsTriangleGauche,
-                allFieldsTriangleDroit);
+        return Objects.hash(allFields, boardSize, baseSize, milieuDuBoard, allFieldsTriangleGauche, allFieldsTriangleDroit);
     }
 }

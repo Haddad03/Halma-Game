@@ -10,17 +10,17 @@ import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 public class StarModelTest extends AbstractModelTest {
 
 
-  @Override
-  public Model getModel(int baseSize) {
+    @Override
+    public Model getModel(int baseSize) {
 
-    // TODO: Provide new Model object, using factory (your implementation).
-    // Example (your factory /model constructor may be different)
-    //
-    //return new StarModelFactory().createModel(baseSize, new String[] {"Max", "Ryan", "Quentin"});
-    String[] players = {"Max", "Maram", "Roman"};
-    StarModelFactory factory = new StarModelFactory();
-    return factory.createModel(baseSize, players);
+        // TODO: Provide new Model object, using factory (your implementation).
+        // Example (your factory /model constructor may be different)
+        //
+        //return new StarModelFactory().createModel(baseSize, new String[] {"Max", "Ryan", "Quentin"});
+        String[] players = {"Max", "Maram", "Roman"};
+        StarModelFactory factory = new StarModelFactory();
+        return factory.createModel(baseSize, players);
 
-  }
+    }
 
 }

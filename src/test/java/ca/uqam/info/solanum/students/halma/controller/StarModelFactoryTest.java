@@ -8,12 +8,12 @@ import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
  */
 public class StarModelFactoryTest extends AbstractStarModelFactoryTest {
 
-  @Override
-  public ModelFactory getModelFactory() {
+    @Override
+    public ModelFactory getModelFactory() {
 
-    // TODO: Provide new Model factory object (your implementation).
-    // Example (your factory constructor may be different)
-    return new StarModelFactory();
+        // TODO: Provide new Model factory object (your implementation).
+        // Example (your factory constructor may be different)
+        return new StarModelFactory();
 
-  }
+    }
 }

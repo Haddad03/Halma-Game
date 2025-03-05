@@ -54,7 +54,6 @@ class BoardImplTest {
     }
 
 
-
     @Test
     void testGetAllFieldsNotEmpty() {
         BoardImpl board = new BoardImpl(3);
