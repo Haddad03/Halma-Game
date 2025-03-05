@@ -43,8 +43,8 @@ class BoardImplTest {
         BoardImpl board = new BoardImpl(3);
 
         // Sélectionner une case intérieure du plateau
-        Field var1 = new Field(3, 3);
-        Field var2 = new Field(5, 5); // Supposé voisin diagonal
+        Field var1 = new Field(0, 9);
+        Field var2 = new Field(1, 10); // Supposé voisin diagonal
 
         Field extended = board.getExtendedNeighbour(var1, var2);
 

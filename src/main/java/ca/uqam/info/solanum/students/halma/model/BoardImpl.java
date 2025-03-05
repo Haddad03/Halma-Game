@@ -67,7 +67,7 @@ public class BoardImpl implements Board {
 
     /**
      * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
-     * <p>
+     *
      * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
      * selon un motif spécifique, en fonction de la taille du plateau.
      *
@@ -275,8 +275,18 @@ public class BoardImpl implements Board {
         }
         return targetFieldsForPlayer;
     }
-
+    /**
+     * Retourne les voisins directs d'une case sur le plateau de jeu.
+     *
+     * @param field La case dont on veut obtenir les voisins.
+     * @return Un ensemble non modifiable des cases voisines disponibles.
+     * @throws FieldException Si la case donnée n'existe pas sur le plateau.
+     */
     public Set<Field> getNeighbours(Field field) {
+
+        if (!allFields.contains(field)) {
+            throw new FieldException("Le champ " + field + " n'est pas valide");
+        }
         Set<Field> neighbours = new HashSet<>();
         for (Field field1 : allFields) {
             if ((field1.x() == field.x() + 1) &&
@@ -297,37 +307,6 @@ public class BoardImpl implements Board {
         return Collections.unmodifiableSet(neighbours);
     }
 
-//@Override
-//public Field getExtendedNeighbour(Field var1, Field var2) throws FieldException {
-//    // Vérifier si var1 et var2 sont valides
-//    if (var1 == null || var2 == null) {
-//        throw new FieldException("Les champs ne peuvent pas être null.");
-//    }
-//
-//    if (!allFields.contains(var1)) {
-//        throw new FieldException("var1 n'est pas une case valide du plateau.");
-//    }
-//
-//    if (!getNeighbours(var1).contains(var2)) {
-//        throw new FieldException("var2 doit être un voisin direct de var1.");
-//    }
-//
-//    // Déterminer le déplacement entre var1 et var2
-//    int deltaX = var2.x() - var1.x();
-//    int deltaY = var2.y() - var1.y();
-//
-//    // Calcul du voisin étendu en appliquant le même déplacement
-//    int newX = var2.x() + deltaX;
-//    int newY = var2.y() + deltaY;
-//    Field extendedField = new Field(newX, newY);
-//
-//    // Vérifier si la case est sur le plateau
-//    if (!allFields.contains(extendedField)) {
-//        return null; // Retourne null si hors des limites
-//    }
-//
-//    return extendedField;
-//}
     /**
      * Renvoie le champ prolonge qui est entre origin et neighbour.
      *
@@ -336,39 +315,32 @@ public class BoardImpl implements Board {
      * @return le champ qui se trouve de origin a neighbour.
      *
      */
-    //code de Anis
+
     public Field getExtendedNeighbour(Field origin, Field neighbour) {
-        //Verification des parametres
         if (origin == null || neighbour == null) {
             throw new IllegalArgumentException("Les champs ne peuvent pas être null.");
         }
 
-        //Leve une exception si 'neighbour' n'est pas un voisin de 'origin'
         if (!getNeighbours(neighbour).contains(origin)) {
             throw new FieldException("Le champ 'neighbour' n'est pas voisin de 'origin' ");
         }
 
-        //Leve une exception si 'neighbour' n'est pas un voisin de 'origin'
         if (!getNeighbours(origin).contains(neighbour)) {
             throw new FieldException("Le champ n'est pas valide.");
         }
 
-        //Verifie que 'origin' est sur le plateau
         if (!allFields.contains(origin)) {
             throw new FieldException("Le champ d'origine n'est pas valide.");
         }
 
-        //Verifie que 'neighbour' est sur le plateau
         if (!allFields.contains(neighbour)) {
             throw new FieldException("Le champ n'est pas valide.");
         }
-
 
         //Determine la direction du deplacement entre origin et neighbour
         int newX = neighbour.x() - origin.x();
         int newY = neighbour.y() - origin.y();
 
-        //Calcul du champ prolonge
         int extendedX = neighbour.x() + newX;
         int extendedY = neighbour.y() + newY;
 
@@ -381,7 +353,12 @@ public class BoardImpl implements Board {
         return null;
     }
 
-
+    /**
+     * Vérifie si cette instance est identique à une autre instance de BoardImpl.
+     *
+     * @param o L'objet à comparer avec cette instance.
+     * @return true si les deux objets sont égaux, false sinon.
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) {

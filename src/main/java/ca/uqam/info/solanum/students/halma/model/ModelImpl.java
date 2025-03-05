@@ -57,6 +57,11 @@ public class ModelImpl implements Model {
     }
   }
 
+  /**
+   * Retourne le plateau de jeu actuel.
+   *
+   * @return Le plateau de jeu associé à ce modèle.
+   */
   @Override
   public Board getBoard() {
 
@@ -74,12 +79,19 @@ public class ModelImpl implements Model {
     return this.currentPlayer;
   }
 
-    public void setCurrentPlayer(int playerIndex) throws ModelAccessConsistencyException {
-      if (playerIndex < 0 || playerIndex >= players.length) {
-        throw new ModelAccessConsistencyException("Index du joueur invalide : " + playerIndex);
-      }
-      this.currentPlayer = playerIndex;
+  /**
+   * Définit le joueur actuel en fonction de son index.
+   *
+   * @param playerIndex L'index du joueur à définir comme joueur actuel.
+   * @throws ModelAccessConsistencyException Si l'index du joueur est invalide.
+   */
+  @Override
+  public void setCurrentPlayer(int playerIndex) throws ModelAccessConsistencyException {
+    if (playerIndex < 0 || playerIndex >= players.length) {
+      throw new ModelAccessConsistencyException("Index du joueur invalide : " + playerIndex);
     }
+    this.currentPlayer = playerIndex;
+  }
 
   /**
    * Retourne les cases occupées par un joueur.
@@ -97,11 +109,23 @@ public class ModelImpl implements Model {
     return Collections.unmodifiableSet(playerFields[playerIndex]);
   }
 
+  /**
+   * Retourne une copie du tableau contenant les noms des joueurs.
+   *
+   * @return Un tableau contenant les noms des joueurs.
+   */
   @Override
   public String[] getPlayerNames() {
     return Arrays.copyOf(players, players.length);
   }
 
+  /**
+   * Vérifie si une case du plateau est libre, c'est-à-dire non occupée par un joueur.
+   *
+   * @param field La case à vérifier.
+   * @return true si la case est libre, false si elle est occupée.
+   * @throws FieldException Si la case spécifiée est invalide.
+   */
   @Override
   public boolean isClear(Field field) throws FieldException {
 
@@ -114,6 +138,19 @@ public class ModelImpl implements Model {
     return true;
   }
 
+  /**
+   * Compare cette instance de ModelImpl avec un autre objet pour vérifier s'ils sont égaux.
+   * <p>
+   * Deux instances de ModelImpl sont considérées comme égales si :
+   * - Elles ont le même joueur actuel.
+   * - Elles partagent le même plateau de jeu.
+   * - Elles ont la même liste de joueurs.
+   * - Elles possèdent les mêmes ensembles de cases occupées par chaque joueur.
+   * </p>
+   *
+   * @param other L'objet à comparer avec cette instance.
+   * @return true si les deux instances sont égales, false sinon.
+   */
   @Override
   public boolean equals(Object other) {
 
@@ -150,6 +187,18 @@ public class ModelImpl implements Model {
     return true;
   }
 
+  /**
+   * Assigne une case à un joueur en fonction de son index.
+   * <p>
+   * Cette méthode vérifie si l'index du joueur est valide, si la case est libre,
+   * puis l'occupe avec la pièce du joueur spécifié.
+   * </p>
+   *
+   * @param playerIndex L'index du joueur qui occupe la case.
+   * @param field La case à occuper.
+   * @throws IllegalArgumentException Si l'index du joueur est invalide ou si la case est {@code null}.
+   * @throws FieldException Si la case spécifiée est déjà occupée.
+   */
   public void occupyField(int playerIndex, Field field) throws FieldException {
     if (playerIndex < 0 || playerIndex >= players.length) {
       throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
@@ -163,6 +212,17 @@ public class ModelImpl implements Model {
     playerFields[playerIndex].add(field);
   }
 
+  /**
+   * Supprime une pièce d'un joueur d'une case donnée sur le plateau.
+   * <p>
+   * Cette méthode vérifie si la case est occupée par un joueur et la libère.
+   * Si la case est vide ou n'existe pas, une exception est levée.
+   * </p>
+   *
+   * @param field La case à vider.
+   * @throws IllegalArgumentException Si la case est null.
+   * @throws ModelAccessConsistencyException Si la case spécifiée n'est pas occupée.
+   */
   public void clearField(Field field) throws ModelAccessConsistencyException {
     if (field == null) {
       throw new IllegalArgumentException("Le champ ne peut pas être null.");
