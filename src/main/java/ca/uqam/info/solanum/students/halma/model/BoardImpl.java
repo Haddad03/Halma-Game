@@ -40,11 +40,11 @@ public class BoardImpl implements Board {
   public BoardImpl(int baseSize) {
     this.baseSize = baseSize;
     this.boardSize = baseSize * 4 + 1;
-    int tailleDuTriangleGauche = 3 * baseSize + 1;
     this.milieuDuBoard = baseSize * 2 + 1;
     allFields = new HashSet<>();
     allFieldsTriangleGauche = new HashSet<>();
     allFieldsTriangleDroit = new HashSet<>();
+    int tailleDuTriangleGauche = 3 * baseSize + 1;
     for (int j = 0; j < tailleDuTriangleGauche; j++) {
       makeBoardbyColum(tailleDuTriangleGauche, baseSize, j);
     }
