@@ -1,16 +1,15 @@
 package ca.uqam.info.solanum.students.halma.model;
 
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
-import org.junit.jupiter.api.Test;
+import org.junit.Assert;
+import org.junit.Test;
 
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-class BoardImplTest {
+public class BoardImplTest {
 
     @Test
-    void testGetNeighbours() {
+    public void testGetNeighbours() {
         BoardImpl board = new BoardImpl(3);
 
         // Prendre une case qui existe sur le plateau
@@ -18,28 +17,26 @@ class BoardImplTest {
 
         Set<Field> neighbours = board.getNeighbours(testField);
 
-        assertNotNull(neighbours);
-        assertFalse(neighbours.isEmpty(), "La case doit avoir au moins un voisin.");
+        Assert.assertNotNull(neighbours);
+        Assert.assertFalse("La case doit avoir au moins un voisin.", neighbours.isEmpty());
     }
 
-
     @Test
-    void testGetExtendedNeighbourValid() throws Exception {
+    public void testGetExtendedNeighbourValid() throws Exception {
         BoardImpl board = new BoardImpl(3);
 
         // Sélectionner une case qui existe sur le plateau
-        Field var1 = board.getAllFields().iterator().next();  // Prend une case valide au hasard
+        Field var1 = board.getAllFields().iterator().next(); // Prend une case valide au hasard
         Field var2 = board.getNeighbours(var1).iterator().next(); // Prend un voisin valide
 
-        assertNotNull(var2, "var1 doit avoir au moins un voisin");
+        Assert.assertNotNull("var1 doit avoir au moins un voisin", var2);
 
         Field extended = board.getExtendedNeighbour(var1, var2);
-        assertNotNull(extended);
+        Assert.assertNotNull(extended);
     }
 
-
     @Test
-    void testGetExtendedNeighbourOnHexagonalBoard() throws Exception {
+    public void testGetExtendedNeighbourOnHexagonalBoard() throws Exception {
         BoardImpl board = new BoardImpl(3);
 
         // Sélectionner une case intérieure du plateau
@@ -49,14 +46,13 @@ class BoardImplTest {
         Field extended = board.getExtendedNeighbour(var1, var2);
 
         // Vérifier si le voisin étendu est bien placé
-        assertNotNull(extended, "Le voisin étendu ne devrait pas être null.");
-        assertTrue(board.getAllFields().contains(extended), "Le voisin étendu doit être sur le plateau.");
+        Assert.assertNotNull("Le voisin étendu ne devrait pas être null.", extended);
+        Assert.assertTrue("Le voisin étendu doit être sur le plateau.", board.getAllFields().contains(extended));
     }
 
-
     @Test
-    void testGetAllFieldsNotEmpty() {
+    public void testGetAllFieldsNotEmpty() {
         BoardImpl board = new BoardImpl(3);
-        assertFalse(board.getAllFields().isEmpty());
+        Assert.assertFalse(board.getAllFields().isEmpty());
     }
 }
