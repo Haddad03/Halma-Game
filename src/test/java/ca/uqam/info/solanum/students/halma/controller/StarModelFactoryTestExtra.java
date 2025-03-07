@@ -3,8 +3,8 @@ package ca.uqam.info.solanum.students.halma.controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelInitializationException;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class StarModelFactoryTestExtra {
 
@@ -12,30 +12,30 @@ public class StarModelFactoryTestExtra {
     public void testCreateModelValid() {
         ModelFactory factory = new StarModelFactory();
         Model model = factory.createModel(3, new String[]{"Alice", "Bob"});
-        Assert.assertNotNull(model);
+        assertNotNull(model);
     }
 
-    @Test(expected = ModelInitializationException.class)
+    @Test
     public void testCreateModelNullPlayers() {
         ModelFactory factory = new StarModelFactory();
-        factory.createModel(3, null);
+        assertThrows(ModelInitializationException.class, () -> factory.createModel(3, null));
     }
 
-    @Test(expected = ModelInitializationException.class)
+    @Test
     public void testCreateModelEmptyPlayers() {
         ModelFactory factory = new StarModelFactory();
-        factory.createModel(3, new String[]{});
+        assertThrows(ModelInitializationException.class, () -> factory.createModel(3, new String[]{}));
     }
 
-    @Test(expected = ModelInitializationException.class)
+    @Test
     public void testCreateModelInvalidSize() {
         ModelFactory factory = new StarModelFactory();
-        factory.createModel(0, new String[]{"Alice", "Bob"});
+        assertThrows(ModelInitializationException.class, () -> factory.createModel(0, new String[]{"Alice", "Bob"}));
     }
 
-    @Test(expected = ModelInitializationException.class)
+    @Test
     public void testCreateModelSinglePlayer() {
         ModelFactory factory = new StarModelFactory();
-        factory.createModel(3, new String[]{"Alice"});
+        assertThrows(ModelInitializationException.class, () -> factory.createModel(3, new String[]{"Alice"}));
     }
 }
