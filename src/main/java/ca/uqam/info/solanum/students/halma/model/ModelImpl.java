@@ -3,8 +3,8 @@ package ca.uqam.info.solanum.students.halma.model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Board;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
-import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
+import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -195,9 +195,10 @@ public class ModelImpl implements Model {
    * </p>
    *
    * @param playerIndex L'index du joueur qui occupe la case.
-   * @param field La case à occuper.
-   * @throws IllegalArgumentException Si l'index du joueur est invalide ou si la case est {@code null}.
-   * @throws FieldException Si la case spécifiée est déjà occupée.
+   * @param field       La case à occuper.
+   * @throws IllegalArgumentException Si l'index du joueur est invalide ou si la case est
+   *                                  {@code null}.
+   * @throws FieldException           Si la case spécifiée est déjà occupée.
    */
   public void occupyField(int playerIndex, Field field) throws FieldException {
     if (playerIndex < 0 || playerIndex >= players.length) {
@@ -220,7 +221,7 @@ public class ModelImpl implements Model {
    * </p>
    *
    * @param field La case à vider.
-   * @throws IllegalArgumentException Si la case est null.
+   * @throws IllegalArgumentException        Si la case est null.
    * @throws ModelAccessConsistencyException Si la case spécifiée n'est pas occupée.
    */
   public void clearField(Field field) throws ModelAccessConsistencyException {

@@ -59,8 +59,8 @@ public class BoardImpl implements Board {
 
   /**
    * Génère le triangle gauche du plateau de Halma, en commençant à la position (0,0).
-   * <p>
-   * Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
+   *
+   * <p>Cette méthode construit la partie gauche de l’étoile en ajoutant des cases
    * selon un motif spécifique, en fonction de la taille du plateau.
    *
    * @param tailleDuTriangleGauche la hauteur maximale du triangle gauche.
@@ -98,37 +98,38 @@ public class BoardImpl implements Board {
 
   /**
    * Génère le triangle droit du plateau de Halma.
-   * <p>
-   * Cette méthode construit la partie droite de l’étoile, en ajoutant des cases
+   *
+   * <p>Cette méthode construit la partie droite de l’étoile, en ajoutant des cases
    * à partir d’une certaine colonne et en respectant la symétrie du plateau.
    *
    * @param boardSize la taille totale du plateau.
-   * @param Size      la taille de la base des joueurs.
+   * @param size      la taille de la base des joueurs.
    * @param numClonne l'index de la colonne en cours de traitement.
    */
-  void makeBoardbyColumBis(int boardSize, int Size, int numClonne) {
+  void makeBoardbyColumBis(int boardSize, int size, int numClonne) {
     int verif = 0;
-    int nbLigne = Size * 6 + 1;
+    int nbLigne;
+    nbLigne = size * 6 + 1;
     for (int i = 0; i < nbLigne; i++) {
       if (numClonne == boardSize - 1) {
         if (i == nbLigne / 2) {
           allFieldsTriangleDroit.add(new Field(i, numClonne));
         }
       } else {
-        if (numClonne == Size) {
+        if (numClonne == size) {
           if (i % 2 == 0) {
             allFieldsTriangleDroit.add(new Field(i, numClonne));
           }
         } else {
-          if ((i > nbLigne / 2 - (boardSize - 1 - numClonne)) &&
-              (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
+          if ((i > nbLigne / 2 - (boardSize - 1 - numClonne))
+              && (i < nbLigne / 2 + (boardSize - 1 - numClonne))) {
             if (verif % 2 != 0) {
               allFieldsTriangleDroit.add(new Field(i, numClonne));
             }
             verif++;
           } else {
-            if ((i == nbLigne / 2 - (boardSize - 1 - numClonne)) ||
-                (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
+            if ((i == nbLigne / 2 - (boardSize - 1 - numClonne))
+                || (i == nbLigne / 2 + (boardSize - 1 - numClonne))) {
               allFieldsTriangleDroit.add(new Field(i, numClonne));
             }
           }
@@ -192,6 +193,7 @@ public class BoardImpl implements Board {
               homeFieldsForPlayer.add(field);
             }
             break;
+          default:
         }
       }
     }
@@ -246,6 +248,7 @@ public class BoardImpl implements Board {
               targetFieldsForPlayer.add(field);
             }
             break;
+          default:
         }
       }
     }
@@ -265,16 +268,16 @@ public class BoardImpl implements Board {
     }
     Set<Field> neighbours = new HashSet<>();
     for (Field field1 : allFields) {
-      if ((field1.x() == field.x() + 1) &&
-          ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+      if ((field1.x() == field.x() + 1)
+          && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
         neighbours.add(field1);
       } else {
-        if ((field1.x() == field.x() - 1) &&
-            ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+        if ((field1.x() == field.x() - 1)
+            && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
           neighbours.add(field1);
         } else {
-          if ((field1.x() == field.x()) &&
-              ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
+          if ((field1.x() == field.x())
+              && ((field1.y() == field.y() - 2) || (field1.y() == field.y() + 2))) {
             neighbours.add(field1);
           }
         }
