@@ -1,0 +1,17 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Max f24-1.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.2.0:check (default-cli) @ halma ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.901 s
+[INFO] Finished at: 2025-03-20T14:24:23-04:00
+[INFO] ------------------------------------------------------------------------

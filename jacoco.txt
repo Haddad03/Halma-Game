@@ -1,0 +1,70 @@
+mvn clean verify -Dmaven.test.failure.ignore=true -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Max f24-1.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ halma ---
+[INFO] Deleting /Users/schieder/Desktop/submissions/halma223/target
+[INFO] 
+[INFO] --- checkstyle:3.2.0:check (validate) @ halma ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ halma ---
+[INFO] argLine set to -javaagent:/Users/schieder/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/schieder/Desktop/submissions/halma223/target/jacoco.exec,excludes=**/view/*:**/ai/*
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ halma ---
+[INFO] skip non existing resourceDirectory /Users/schieder/Desktop/submissions/halma223/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ halma ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug release 21] to target/classes
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java uses unchecked or unsafe operations.
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ halma ---
+[INFO] skip non existing resourceDirectory /Users/schieder/Desktop/submissions/halma223/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ halma ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ halma ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest
+[INFO] Running ca.uqam.info.solanum.students.halma.model.BoardImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in ca.uqam.info.solanum.students.halma.model.BoardImplTest
+[INFO] Running ca.uqam.info.solanum.students.halma.model.StarModelTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in ca.uqam.info.solanum.students.halma.model.StarModelTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ halma ---
+[INFO] Building jar: /Users/schieder/Desktop/submissions/halma223/target/Halma.jar
+[INFO] 
+[INFO] --- javadoc:3.4.1:jar (attach-javadocs) @ halma ---
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ halma ---
+[INFO] Loading execution data file /Users/schieder/Desktop/submissions/halma223/target/jacoco.exec
+[INFO] Analyzed bundle 'Halma Solution Max' with 3 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (jacoco-check) @ halma ---
+[INFO] Loading execution data file /Users/schieder/Desktop/submissions/halma223/target/jacoco.exec
+[INFO] Analyzed bundle 'halma' with 3 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.459 s
+[INFO] Finished at: 2025-03-20T14:23:59-04:00
+[INFO] ------------------------------------------------------------------------

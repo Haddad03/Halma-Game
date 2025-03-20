@@ -1,0 +1,23 @@
+1 point removed per javadoc warning...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Max f24-1.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javadoc:3.4.1:javadoc (default-cli) > generate-sources @ halma >>>
+[INFO] 
+[INFO] --- checkstyle:3.2.0:check (validate) @ halma ---
+[INFO] 
+[INFO] <<< javadoc:3.4.1:javadoc (default-cli) < generate-sources @ halma <<<
+[INFO] 
+[INFO] 
+[INFO] --- javadoc:3.4.1:javadoc (default-cli) @ halma ---
+[INFO] No previous run data found, generating javadoc.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.989 s
+[INFO] Finished at: 2025-03-20T14:24:24-04:00
+[INFO] ------------------------------------------------------------------------

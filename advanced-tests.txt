@@ -1,0 +1,8 @@
+FAIL: StarModelTest testIllegalFieldClearAndOccupy => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelTest#testIllegalFieldClearAndOccupy" test
+PASS: StarModelTest testOccupyFieldInconsistent => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelTest#testOccupyFieldInconsistent" test
+PASS: StarModelTest testModifyNegativePlayer => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelTest#testModifyNegativePlayer" test
+PASS: StarModelFactoryTest testMassiveStarFieldNeighboursCentre => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelFactoryTest#testMassiveStarFieldNeighboursCentre" test
+PASS: StarModelFactoryTest testMassiveStarFieldNeighboursOffCentre => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelFactoryTest#testMassiveStarFieldNeighboursOffCentre" test
+PASS: StarModelFactoryTest testLargeStarFieldExtendedNeighbour => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelFactoryTest#testLargeStarFieldExtendedNeighbour" test
+PASS: StarModelFactoryTest testInvalidNeighbourExtendedNeighbourRequest => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelFactoryTest#testInvalidNeighbourExtendedNeighbourRequest" test
+PASS: StarModelFactoryTest testInvalidFieldExtendedNeighbourRequest => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarModelFactoryTest#testInvalidFieldExtendedNeighbourRequest" test
