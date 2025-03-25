@@ -204,7 +204,7 @@ public class ModelImpl implements Model {
     if (playerIndex < 0 || playerIndex >= players.length) {
       throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
     }
-    if (field == null) {
+    if (!board.getAllFields().contains(field)) {
       throw new IllegalArgumentException("Le champ ne peut pas être null.");
     }
     if (!isClear(field)) {
