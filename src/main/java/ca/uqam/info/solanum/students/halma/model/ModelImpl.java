@@ -179,12 +179,19 @@ public class ModelImpl implements Model {
     if (playerFields.length != model.playerFields.length) {
       return false;
     }
-    for (int i = 0; i < playerFields.length; i++) {
-      if (!playerFields[i].equals(model.playerFields[i])) {
-        return false;  // Si les ensembles de cases occupées ne sont pas égaux
-      }
+    if (ensembleCaseNonEgausx(model)) {
+      return false;  // Si les ensembles de cases occupées ne sont pas égaux
     }
     return true;
+  }
+
+  private boolean ensembleCaseNonEgausx(ModelImpl model) {
+    for (int i = 0; i < playerFields.length; i++) {
+      if (!playerFields[i].equals(model.playerFields[i])) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /**
