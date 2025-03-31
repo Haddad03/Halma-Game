@@ -310,12 +310,8 @@ public class BoardImpl implements Board {
     }
     Set<Field> neighbours = new HashSet<>();
     for (Field field1 : allFields) {
-      if ((field1.x() == field.x() + 1)
-          && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
-        neighbours.add(field1);
-      } else {
-        EstVoisin(field, field1, neighbours);
-      }
+
+      
     }
     return Collections.unmodifiableSet(neighbours);
   }
