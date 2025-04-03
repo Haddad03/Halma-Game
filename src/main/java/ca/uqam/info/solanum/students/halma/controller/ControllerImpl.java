@@ -128,4 +128,14 @@ public class ControllerImpl implements Controller {
     }
     return false;
   }
+
+  /*  @Override
+  public boolean isGameOver() {
+    return IntStream.range(0, getModel().getPlayerNames().length)
+        .anyMatch(i -> isPlayerGameOver(i));
+  }
+
+  private boolean isPlayerGameOver(int playerIndex) {
+    return getModel().getBoard().getTargetFieldsForPlayer(playerIndex).containsAll(getModel().getPlayerFields(playerIndex));
+  }*/
 }
