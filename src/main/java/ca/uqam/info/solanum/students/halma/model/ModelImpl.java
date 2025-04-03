@@ -212,10 +212,10 @@ public class ModelImpl implements Model {
       throw new IllegalArgumentException("Index du joueur invalide : " + playerIndex);
     }
     if (!board.getAllFields().contains(field)) {
-      throw new IllegalArgumentException("Le champ ne peut pas être null.");
+      throw new FieldException("Le champ ne peut pas être null.");
     }
     if (!isClear(field)) {
-      throw new FieldException("La case spécifiée est déja occupée.");
+      throw new ModelAccessConsistencyException("La case spécifiée est déja occupée.");
     }
     playerFields[playerIndex].add(field);
   }

@@ -84,7 +84,7 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <mainClass>ca.uqam.info.solanum.students.halma.view.AdvancedConsoleLauncher</mainClass>
+                    <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
                 </configuration>
             </plugin>
 
