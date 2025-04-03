@@ -193,17 +193,25 @@ public class BoardImpl implements Board {
   public Set<Field> getHomeFieldsForPlayer(int playerIndex) {
     Set<Field> homeFieldsForPlayer = new HashSet<>();
     Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
-    //Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+    Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
     Set<Field> tousLesHomeFields = getAllHomeFields();
     for (Field field : copyGauche) {
       if (tousLesHomeFields.contains(field)) {
-        homefieldJoueur(playerIndex, field, homeFieldsForPlayer);
+        homefieldJoueurPourTrois(playerIndex, field, homeFieldsForPlayer);
+      }
+    }
+    if (playerIndex > 2 ){
+      for (Field field : copyDroit) {
+        if (tousLesHomeFields.contains(field)) {
+          homefieldJoueurPourSix(playerIndex, field, homeFieldsForPlayer);
+        }
       }
     }
     return homeFieldsForPlayer;
   }
 
-  private void homefieldJoueur(int playerIndex, Field field, Set<Field> homeFieldsForPlayer) {
+
+  private void homefieldJoueurPourTrois(int playerIndex, Field field, Set<Field> homeFieldsForPlayer) {
     switch (playerIndex) {
       case 0:
         if (field.x() < milieuDuBoard) {
@@ -217,6 +225,27 @@ public class BoardImpl implements Board {
         break;
       case 2:
         if (field.y() > boardSize && field.x() >= milieuDuBoard) {
+          homeFieldsForPlayer.add(field);
+        }
+        break;
+      default:
+    }
+  }
+
+  private void homefieldJoueurPourSix(int playerIndex, Field field, Set<Field> homeFieldsForPlayer) {
+    switch (playerIndex) {
+      case 3:
+        if (field.x() > milieuDuBoard) {
+          homeFieldsForPlayer.add(field);
+        }
+        break;
+      case 4:
+        if (field.y() > boardSize && field.x() <= milieuDuBoard) {
+          homeFieldsForPlayer.add(field);
+        }
+        break;
+      case 5:
+        if (field.y() < boardSize && field.x() <= milieuDuBoard) {
           homeFieldsForPlayer.add(field);
         }
         break;
@@ -251,7 +280,13 @@ public class BoardImpl implements Board {
     Set<Field> tousLesHomeFields = getAllHomeFields();
     //Triangle droit
     Set<Field> copyDroit = new HashSet<>(allFieldsTriangleDroit);
+    //Triangle Gauche
+    Set<Field> copyGauche = new HashSet<>(allFieldsTriangleGauche);
+
     for (Field field : copyDroit) {
+      trouverCibleJoueur(playerIndex, field, tousLesHomeFields, targetFieldsForPlayer);
+    }
+    for (Field field : copyGauche) {
       trouverCibleJoueur(playerIndex, field, tousLesHomeFields, targetFieldsForPlayer);
     }
     return targetFieldsForPlayer;
@@ -272,8 +307,38 @@ public class BoardImpl implements Board {
           //Determine si le joueur 2 est en dehors de sa zone
           targetPourJoueurDeux(field, targetFieldsForPlayer);
           break;
+        case 3:
+          //Determine si le joueur 3 est en dehors de sa zone
+          targetPourJoueurTrois(field, targetFieldsForPlayer);
+          break;
+        case 4:
+          //Determine si le joueur 4 est en dehors de sa zone
+          targetPourJoueurQuatre(field, targetFieldsForPlayer);
+          break;
+        case 5:
+          //Determine si le joueur 4 est en dehors de sa zone
+          targetPourJoueurCinq(field, targetFieldsForPlayer);
+          break;
         default:
       }
+    }
+  }
+
+  private void targetPourJoueurCinq(Field field, Set<Field> targetFieldsForPlayer) {
+    if (field.y() > boardSize && field.x() >= milieuDuBoard) {
+      targetFieldsForPlayer.add(field);
+    }
+  }
+
+  private void targetPourJoueurQuatre(Field field, Set<Field> targetFieldsForPlayer) {
+    if (field.y() < boardSize && field.x() >= milieuDuBoard) {
+      targetFieldsForPlayer.add(field);
+    }
+  }
+
+  private void targetPourJoueurTrois(Field field, Set<Field> targetFieldsForPlayer) {
+    if (field.x() < milieuDuBoard) {
+      targetFieldsForPlayer.add(field);
     }
   }
 
@@ -287,7 +352,6 @@ public class BoardImpl implements Board {
     if (field.y() > boardSize && field.x() <= milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
-    return;
   }
 
   private void targetpourJoueurZero(Field field, Set<Field> targetFieldsForPlayer) {
@@ -296,6 +360,9 @@ public class BoardImpl implements Board {
       targetFieldsForPlayer.add(field);
     }
   }
+
+
+
 
   /**
    * Retourne les voisins directs d'une case sur le plateau de jeu.
@@ -310,7 +377,12 @@ public class BoardImpl implements Board {
     }
     Set<Field> neighbours = new HashSet<>();
     for (Field field1 : allFields) {
-
+      if ((field1.x() == field.x() + 1)
+          && ((field1.y() == field.y() - 1) || (field1.y() == field.y() + 1))) {
+        neighbours.add(field1);
+      } else {
+        EstVoisin(field, field1, neighbours);
+      }
       
     }
     return Collections.unmodifiableSet(neighbours);
