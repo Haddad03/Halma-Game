@@ -13,6 +13,8 @@ import java.util.*;
 
 public class ControllerImpl implements Controller {
 
+
+  // pb ici je pense
   private final ModelImpl model;
   private Field derniereCaseSautee = null;
 
