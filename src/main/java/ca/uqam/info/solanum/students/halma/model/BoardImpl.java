@@ -80,6 +80,18 @@ public class BoardImpl implements Board {
       }
     }
   }
+  /**
+   * Ajoute une case au triangle gauche si la position est valide.
+   * Si on est à la dernière colonne du triangle, on ajoute seulement les lignes paires.
+   * Sinon, on appelle une méthode pour gérer l'ajout normal.
+   *
+   * @param tailleDuTriangleGauche taille maximale du triangle gauche
+   * @param numClonne colonne actuelle
+   * @param i ligne actuelle
+   * @param nbLigne nombre total de lignes
+   * @param verif compteur utilisé pour alterner les lignes
+   * @return compteur mis à jour
+   */
 
   private int getVerif(int tailleDuTriangleGauche, int numClonne, int i, int nbLigne, int verif) {
     if (numClonne == tailleDuTriangleGauche) {
@@ -91,6 +103,16 @@ public class BoardImpl implements Board {
     }
     return verif;
   }
+  /**
+   * Ajoute une case au triangle gauche si elle respecte les limites définies par la colonne et la ligne.
+   * Utilise un compteur pour alterner les lignes à ajouter au centre du triangle.
+   *
+   * @param numClonne colonne actuelle
+   * @param i ligne actuelle
+   * @param nbLigne nombre total de lignes
+   * @param verif compteur pour l’alternance des lignes internes
+   * @return compteur mis à jour
+   */
 
   private int ajouterFieldG(int numClonne, int i, int nbLigne, int verif) {
     if (i > nbLigne / 2 - numClonne && i < nbLigne / 2 + numClonne) {
@@ -130,6 +152,19 @@ public class BoardImpl implements Board {
       }
     }
   }
+  /**
+   * Vérifie si une case doit être ajoutée au triangle droit à une position donnée.
+   * Si on est à la première colonne du triangle droit, seules les lignes paires sont ajoutées.
+   * Sinon, on délègue à {@code ajouterFieldD} pour le traitement normal.
+   *
+   * @param boardSize taille totale du plateau
+   * @param size taille de la base des joueurs
+   * @param numClonne colonne actuelle
+   * @param i ligne actuelle
+   * @param nbLigne nombre total de lignes
+   * @param verif compteur d’alternance
+   * @return compteur mis à jour
+   */
 
   private int getVerifTriangleDroit(int boardSize, int size, int numClonne, int i, int nbLigne, int verif) {
     if (numClonne == size) {
@@ -141,6 +176,18 @@ public class BoardImpl implements Board {
     }
     return verif;
   }
+  /**
+   * Ajoute une case au triangle droit si elle respecte les limites en fonction
+   * de la position centrale et de la colonne. Utilise un compteur pour alterner
+   * l’ajout des cases au centre du triangle.
+   *
+   * @param boardSize taille totale du plateau
+   * @param numClonne colonne actuelle
+   * @param i ligne actuelle
+   * @param nbLigne nombre total de lignes
+   * @param verif compteur d’alternance
+   * @return compteur mis à jour
+   */
 
   private int ajouterFieldD(int boardSize, int numClonne, int i, int nbLigne, int verif) {
     if ((i > nbLigne / 2 - (boardSize - 1 - numClonne))
@@ -210,6 +257,14 @@ public class BoardImpl implements Board {
     return homeFieldsForPlayer;
   }
 
+  /**
+   * Ajoute une case à la zone de départ du joueur (pour une partie à 3 joueurs)
+   * selon sa position dans le plateau.
+   *
+   * @param playerIndex index du joueur (0, 1 ou 2)
+   * @param field case à vérifier
+   * @param homeFieldsForPlayer ensemble des cases de départ du joueur
+   */
 
   private void homefieldJoueurPourTrois(int playerIndex, Field field, Set<Field> homeFieldsForPlayer) {
     switch (playerIndex) {
@@ -231,6 +286,14 @@ public class BoardImpl implements Board {
       default:
     }
   }
+  /**
+   * Ajoute une case à la zone de départ du joueur (pour une partie à 6 joueurs)
+   * selon sa position sur le plateau.
+   *
+   * @param playerIndex index du joueur (3, 4 ou 5)
+   * @param field case à vérifier
+   * @param homeFieldsForPlayer ensemble des cases de départ du joueur
+   */
 
   private void homefieldJoueurPourSix(int playerIndex, Field field, Set<Field> homeFieldsForPlayer) {
     switch (playerIndex) {
@@ -291,6 +354,15 @@ public class BoardImpl implements Board {
     }
     return targetFieldsForPlayer;
   }
+  /**
+   * Détermine si une case donnée fait partie de la zone cible d’un joueur
+   * et l’ajoute à son ensemble de cibles si c’est le cas.
+   *
+   * @param playerIndex index du joueur (0 à 5)
+   * @param field case à évaluer
+   * @param tousLesHomeFields ensemble de toutes les zones de départ
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur
+   */
 
   private void trouverCibleJoueur(int playerIndex, Field field, Set<Field> tousLesHomeFields,
                          Set<Field> targetFieldsForPlayer) {
@@ -323,36 +395,78 @@ public class BoardImpl implements Board {
       }
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 5 si elle respecte les conditions
+   * de position (côté supérieur droit du plateau).
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 5
+   */
 
   private void targetPourJoueurCinq(Field field, Set<Field> targetFieldsForPlayer) {
     if (field.y() > boardSize && field.x() >= milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 4 si elle est située
+   * dans le côté inférieur droit du plateau.
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 4
+   */
 
   private void targetPourJoueurQuatre(Field field, Set<Field> targetFieldsForPlayer) {
     if (field.y() < boardSize && field.x() >= milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 3 si elle est située
+   * dans le côté gauche du plateau.
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 3
+   */
 
   private void targetPourJoueurTrois(Field field, Set<Field> targetFieldsForPlayer) {
     if (field.x() < milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 2 si elle est située
+   * dans la moitié inférieure droite du plateau.
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 2
+   */
 
   private void targetPourJoueurDeux(Field field, Set<Field> targetFieldsForPlayer) {
     if (field.y() < boardSize && field.x() >= milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 1 si elle est située
+   * dans la moitié supérieure gauche du plateau.
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 1
+   */
 
   private void targetPourJoueurUn(Field field, Set<Field> targetFieldsForPlayer) {
     if (field.y() > boardSize && field.x() <= milieuDuBoard) {
       targetFieldsForPlayer.add(field);
     }
   }
+  /**
+   * Ajoute une case à la zone cible du joueur 0 si elle est située
+   * dans la moitié droite du plateau.
+   *
+   * @param field case à évaluer
+   * @param targetFieldsForPlayer ensemble des cases cibles du joueur 0
+   */
 
   private void targetpourJoueurZero(Field field, Set<Field> targetFieldsForPlayer) {
     //Determine si le joueur 0 est en dehors de sa zone
@@ -387,6 +501,14 @@ public class BoardImpl implements Board {
     }
     return Collections.unmodifiableSet(neighbours);
   }
+  /**
+   * Vérifie si une case donnée est voisine de la case de référence
+   * selon les règles de voisinage de Halma, et l'ajoute à l'ensemble des voisins si c'est le cas.
+   *
+   * @param field case de référence
+   * @param field1 case à tester
+   * @param neighbours ensemble des voisins à compléter
+   */
 
   private static void EstVoisin(Field field, Field field1, Set<Field> neighbours) {
     if ((field1.x() == field.x() - 1)
@@ -466,6 +588,13 @@ public class BoardImpl implements Board {
     }
     return true;
   }
+  /**
+   * Compare les ensembles de cases de deux plateaux pour détecter une différence
+   * dans leur structure (toutes les cases, triangle gauche, triangle droit).
+   *
+   * @param boardImpl autre instance de BoardImpl à comparer
+   * @return true s'il y a une différence, false sinon
+   */
 
   private boolean comparerLesEnsemblesField(BoardImpl boardImpl) {
     if (!Objects.equals(allFields, boardImpl.allFields)) {
@@ -479,6 +608,12 @@ public class BoardImpl implements Board {
     }
     return false;
   }
+  /**
+   * Calcule un code de hachage pour le plateau en fonction de ses
+   * propriétés internes et de la structure de ses cases.
+   *
+   * @return le code de hachage du plateau
+   */
 
   @Override
   public int hashCode() {

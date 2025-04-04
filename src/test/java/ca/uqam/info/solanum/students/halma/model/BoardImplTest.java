@@ -45,4 +45,36 @@ public class BoardImplTest {
     public void testGetAllFieldsNotEmpty() {
         assertFalse(board.getAllFields().isEmpty());
     }
+
+    @Test
+    public void testAllHomeFieldsNotEmpty() {
+        Set<Field> homeFields = board.getAllHomeFields();
+        assertNotNull(homeFields);
+        assertFalse(homeFields.isEmpty());
+    }
+
+    @Test
+    public void testTargetFieldsAllPlayers() {
+        for (int i = 0; i < 6; i++) {
+            Set<Field> targets = board.getTargetFieldsForPlayer(i);
+            assertNotNull("Target fields for player " + i + " should not be null", targets);
+        }
+    }
+
+    @Test
+    public void testEqualsSelf() {
+        assertTrue(board.equals(board));
+    }
+
+    @Test
+    public void testNotEqualsNull() {
+        assertFalse(board.equals(null));
+    }
+
+    @Test
+    public void testNotEqualsDifferentType() {
+        assertFalse(board.equals("not a board"));
+    }
+
+
 }

@@ -11,27 +11,60 @@ import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 
 import java.util.*;
 
+/**
+ * Implémentation du contrôleur pour le jeu de Halma.
+ * Gère les interactions entre les actions du joueur, les règles du jeu
+ * (sauts, déplacements, changement de tour) et l’état du modèle.
+ */
 
 public class ControllerImpl implements Controller {
 
-
-  // pb ici je pense
+  /**
+   * Modèle interne représentant l'état du jeu.
+   * */
   private final ModelImpl model;
+
+  /**
+   * Case courante dans une séquence de sauts.
+   * */
   private Field derniereCaseSautee = null;
 
+  /**
+   * Constructeur prenant un modèle déjà instancié.
+   *
+   * @param model le modèle du jeu
+   */
   public ControllerImpl(Model model) {
     this.model = (ModelImpl) model;
   }
 
+  /**
+   * Constructeur qui crée un modèle à partir d'une fabrique.
+   *
+   * @param modelFactory fabrique de modèles
+   * @param baseSize taille de la base des triangles
+   * @param playerNames noms des joueurs
+   */
   public ControllerImpl(ModelFactory modelFactory, int baseSize, String[] playerNames) {
     this.model = (ModelImpl) modelFactory.createModel(baseSize, playerNames);
   }
 
+  /**
+   * @return le modèle en lecture seule (ModelReadOnly)
+   */
   @Override
   public ModelReadOnly getModel() {
     return model;
   }
-  //Cette méthode retourne tous les mouvements valides qu’un joueur peut faire à son tour
+
+  /**
+   * Retourne tous les mouvements valides que le joueur actif peut effectuer :
+   * - mouvements simples vers des voisins vides
+   * - sauts valides (avec enchaînements récursifs)
+   * - mouvement nul si en cours de saut
+   *
+   * @return liste des mouvements possibles
+   */
   @Override
   public List<Move> getPlayerMoves() {
     List<Move> mouvementsPossibles = new ArrayList<>();
@@ -63,6 +96,14 @@ public class ControllerImpl implements Controller {
 
     return mouvementsPossibles;
   }
+  /**
+   * Exploration récursive des sauts possibles à partir d'une case.
+   *
+   * @param origine case de départ du pion
+   * @param courant position actuelle dans la récursion
+   * @param visites ensemble des cases déjà visitées
+   * @param resultat liste accumulée des mouvements trouvés
+   */
 
   private void exploreSaute(Field origine, Field courant, Set<Field> visites, List<Move> resultat) {
     visites.add(courant); //marque la case pour eviter de sauter au meme endroit
@@ -80,6 +121,15 @@ public class ControllerImpl implements Controller {
     }
   }
 
+  /**
+   * Exécute un mouvement choisi par le joueur :
+   * - déplace un pion (simple ou saut)
+   * - gère la logique de poursuite ou fin de saut
+   * - passe au joueur suivant si nécessaire
+   *
+   * @param move le mouvement à effectuer
+   * @throws IllegalArgumentException si le mouvement est null
+   */
   @Override
   public void performMove(Move move) {
 
@@ -118,6 +168,9 @@ public class ControllerImpl implements Controller {
     }
 
   }
+  /**
+   * Passe au joueur suivant dans l'ordre.
+   */
 
   private void passerAuJoueurSuivant() {
 
@@ -125,6 +178,12 @@ public class ControllerImpl implements Controller {
     model.setCurrentPlayer(joueurProchain);
 
   }
+  /**
+   * Vérifie si la partie est terminée, c’est-à-dire si un joueur
+   * a tous ses pions dans sa zone d’arrivée.
+   *
+   * @return true si un joueur a gagné, false sinon
+   */
 
   @Override
   public boolean isGameOver() {

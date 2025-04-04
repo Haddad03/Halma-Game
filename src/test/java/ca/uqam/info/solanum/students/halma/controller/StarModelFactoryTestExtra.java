@@ -40,4 +40,11 @@ public class StarModelFactoryTestExtra {
     public void testCreateModelSinglePlayer() {
         factory.createModel(3, new String[]{"Alice"});
     }
+
+    @Test(expected = ModelInitializationException.class)
+    public void testCreateModelWithNoPlayersThrows() {
+        ModelFactory factory = new StarModelFactory();
+        factory.createModel(2, new String[]{});
+    }
+
 }
