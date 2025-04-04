@@ -7,6 +7,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
 import ca.uqam.info.solanum.students.halma.model.BoardImpl;
+import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 
 import java.util.*;
 
@@ -20,6 +21,10 @@ public class ControllerImpl implements Controller {
 
   public ControllerImpl(Model model) {
     this.model = (ModelImpl) model;
+  }
+
+  public ControllerImpl(ModelFactory modelFactory, int baseSize, String[] playerNames) {
+    this.model = (ModelImpl) modelFactory.createModel(baseSize, playerNames);
   }
 
   @Override

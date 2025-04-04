@@ -30,7 +30,7 @@ public class DefaultConsoleLauncher {
   public static void main(String[] args) {
     //runTp01();
     //    runTP01();
-        runTP03(args);
+    runTp03(args);
   }
 
   private static void runTp01() {
@@ -56,10 +56,10 @@ public class DefaultConsoleLauncher {
   private static void runTp03(String[] args) {
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
-    String[] playerNames = // ... trouvez une façon d'interpréter les arguments.
-
-        // Appellez votre implementation "StarModelFactory" ici.
-        ModelFactory modelFactory = new StarModelFactory();
+    String[] playerNames = new String[args.length];;// ... trouvez une façon d'interpréter les arguments.
+    recupererPlayers(args, playerNames);
+    // Appellez votre implementation "StarModelFactory" ici.
+    ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
     // Pour l'instant le choix des options est interactif (et l'implémentation est fournie)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
@@ -76,6 +76,12 @@ public class DefaultConsoleLauncher {
     }
     System.out.println(visualizer.stringifyModel(controller.getModel()));
     System.out.println("GAME OVER!");
+  }
+
+  private static void recupererPlayers(String[] args, String[] playerNames) {
+    for (int i = 1; i < args.length ; i++) {
+      playerNames[i] = args[i];
+    }
   }
 
   // Plus tard (TP4), quand on utilise des IAs, il y aura des autres "MoveSelectors" qui ne sont pas interactifs mais font leur propre choix.
