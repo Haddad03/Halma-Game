@@ -15,12 +15,10 @@ import java.util.Set;
  * Gère l'état du jeu, les joueurs et leur progression.
  */
 public class ModelImpl implements Model {
-
   /**
    * Plateau du jeu.
    */
   private final BoardImpl board;
-
   /**
    * Liste des joueurs.
    */
@@ -39,14 +37,12 @@ public class ModelImpl implements Model {
    * @param players  noms des joueurs.
    */
   public ModelImpl(int baseSize, String[] players) {
-
     this.players = players;
     this.board = new BoardImpl(baseSize);
     //On commence par le joueur 0
     this.currentPlayer = 0;
     //Initialisation des ensembles pour chaque joueur
     this.playerFields = new Set[players.length];
-
     for (int i = 0; i < players.length; i++) {
       this.playerFields[i] = new HashSet<>();
     }
@@ -64,7 +60,6 @@ public class ModelImpl implements Model {
    */
   @Override
   public Board getBoard() {
-
     return this.board;
   }
 
@@ -75,7 +70,6 @@ public class ModelImpl implements Model {
    */
   @Override
   public int getCurrentPlayer() {
-
     return this.currentPlayer;
   }
 
@@ -102,7 +96,6 @@ public class ModelImpl implements Model {
    */
   @Override
   public Set<Field> getPlayerFields(int playerIndex) {
-
     if (playerIndex < 0 || playerIndex >= this.players.length) {
       throw new IllegalArgumentException();
     }
@@ -128,12 +121,10 @@ public class ModelImpl implements Model {
    */
   @Override
   public boolean isClear(Field field) throws FieldException {
-
     for (int i = 0; i < playerFields.length; i++) {
       if (playerFields[i].contains(field)) {
         return false;
       }
-
     }
     return true;
   }
@@ -153,34 +144,30 @@ public class ModelImpl implements Model {
    */
   @Override
   public boolean equals(Object other) {
-
     if (this == other) {
       return true;
     }
-
-    if (other == null || getClass() != other.getClass()) {
+    if (!(other instanceof ModelImpl)) {
       return false;
     }
-
     ModelImpl model = (ModelImpl) other;
+    return basicAttributesEqual(model) && playerFieldsEqual(model);
+  }
 
-    // Comparer tous les attributs
-    if (currentPlayer != model.currentPlayer) {
-      return false;
-    }
-    if (!board.equals(model.board)) {
-      return false;
-    }
-    if (!Arrays.equals(players, model.players)) {
-      return false;
-    }
+  private boolean basicAttributesEqual(ModelImpl model) {
+    return currentPlayer == model.currentPlayer
+        && board.equals(model.board)
+        && Arrays.equals(players, model.players);
+  }
 
-    // Comparer les ensembles de cases occupées par chaque joueur
+  private boolean playerFieldsEqual(ModelImpl model) {
     if (playerFields.length != model.playerFields.length) {
       return false;
     }
-    if (ensembleCaseNonEgausx(model)) {
-      return false;  // Si les ensembles de cases occupées ne sont pas égaux
+    for (int i = 0; i < playerFields.length; i++) {
+      if (!playerFields[i].equals(model.playerFields[i])) {
+        return false;
+      }
     }
     return true;
   }
@@ -235,9 +222,7 @@ public class ModelImpl implements Model {
     if (field == null) {
       throw new IllegalArgumentException("Le champ ne peut pas être null.");
     }
-
     boolean isFieldOccupied = false;
-
     for (int i = 0; i < playerFields.length; i++) {
       if (playerFields[i].contains(field)) {
         playerFields[i].remove(field);
@@ -245,7 +230,6 @@ public class ModelImpl implements Model {
         break;
       }
     }
-
     if (!isFieldOccupied) {
       throw new ModelAccessConsistencyException("La case spécifiée n'est pas occupée.");
     }

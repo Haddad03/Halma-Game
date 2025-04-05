@@ -7,8 +7,8 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.inf2050.f24halma.view.InteractiveMoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
-import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
+import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 import java.util.List;
 // TODO: create something implementing ModelFactory in controller package, and import it here
 
@@ -36,7 +36,7 @@ public class DefaultConsoleLauncher {
   private static void runTp01() {
     // Set default parameters
     int baseSize = 3;
-    String[] playerNames = new String[] {"Max", "Maram", "Roman","lola","mimi", "pierre"};
+    String[] playerNames = new String[] {"Max", "Maram", "Roman", "lola", "mimi", "pierre"};
     // Create a model (read only access) for the provided game parameters
     ModelFactory modelFactory =
         new StarModelFactory(); // TODO: Create this class in YOUR package and import/use it here.
@@ -51,27 +51,25 @@ public class DefaultConsoleLauncher {
     // Will be released with TP02 instructions.
   }
 
-
-
   private static void runTp03(String[] args) {
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
-    String[] playerNames = new String[args.length - 1];;// ... trouvez une façon d'interpréter les arguments.
+    String[] playerNames = new String[args.length - 1];
+    ;// ... trouvez une façon d'interpréter les arguments.
     recupererPlayers(args, playerNames);
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
     // Pour l'instant le choix des options est interactif (et l'implémentation est fournie)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
-
     // Initialize controller
     Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
     // Initialize visualizer
     boolean useColours = true; // Set to false if you're on windows and textual output looks weird.
     TextualVisualizer visualizer = new TextualVisualizer(useColours);
-
     // Proceed until game end
-    while (!controller.isGameOver()) { // Voila la boucle prinicipale... continuer le jeu jusqu'à une personne a gagné
+    while (!controller.isGameOver()) { // Voila la boucle prinicipale... continuer
+      // le jeu jusqu'à une personne a gagné
       printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
     }
     System.out.println(visualizer.stringifyModel(controller.getModel()));
@@ -79,12 +77,13 @@ public class DefaultConsoleLauncher {
   }
 
   private static void recupererPlayers(String[] args, String[] playerNames) {
-    for (int i = 1; i < args.length ; i++) {
+    for (int i = 1; i < args.length; i++) {
       playerNames[i] = args[i];
     }
   }
 
-  // Plus tard (TP4), quand on utilise des IAs, il y aura des autres "MoveSelectors" qui ne sont pas interactifs mais font leur propre choix.
+  // Plus tard (TP4), quand on utilise des IAs, il y aura des autres "MoveSelectors"
+  // qui ne sont pas interactifs mais font leur propre choix.
   private static MoveSelector[] playerNamesToMoveSelectors(String[] playerNames) {
     MoveSelector[] moveSelectors = new MoveSelector[playerNames.length];
     for (int i = 0; i < moveSelectors.length; i++) {
@@ -93,7 +92,8 @@ public class DefaultConsoleLauncher {
     return moveSelectors;
   }
 
-  private static void printAndRequestAndPerformAction(Controller controller, TextualVisualizer visualizer,
+  private static void printAndRequestAndPerformAction(Controller controller,
+                                                      TextualVisualizer visualizer,
                                                       MoveSelector[] moveSelectors) {
     // Clear the screen (Works only on native ANSI terminals, not in IDE / windows)
     visualizer.clearScreen(); // Comment out this line if you're on windows.
@@ -118,5 +118,4 @@ public class DefaultConsoleLauncher {
     controller.performMove(selectedMove);
     System.out.println("\n\n");
   }
-
 }

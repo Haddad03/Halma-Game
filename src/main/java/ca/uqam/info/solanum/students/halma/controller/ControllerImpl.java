@@ -115,7 +115,8 @@ public class ControllerImpl implements Controller {
       if (saute != null && !visites.contains(saute)
           && !model.isClear(voisin)
           && model.isClear(
-          saute)) { //si case apres le voisin existe + pas encore visiter la case + voisin occupe + case libre
+          saute)) { //si case apres le voisin existe +
+        // pas encore visiter la case + voisin occupe + case libre
         resultat.add(new Move(origine, saute, true)); //ajout a la liste de mouvement possible
         exploreSaute(origine, saute, visites, resultat);
       }
