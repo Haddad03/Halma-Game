@@ -135,6 +135,8 @@
                 </executions>
             </plugin>
 
+
+
             <!-- JACOCO PLUGIN ICI -->
 
             <!-- Plugin for coverage report -->
@@ -204,13 +206,13 @@
                     <archive>
                         <manifest>
                             <addClasspath>true</addClasspath>
-                            <mainClass>ca.uqam.info.AppLauncher1</mainClass>
+                            <mainClass>ca.uqam.info.solanum.students.halma.view.DefaultConsoleLauncher</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
-                    <finalName>MultiBuildProject</finalName>
+                    <finalName>halma</finalName>
                     <appendAssemblyId>true</appendAssemblyId>
                 </configuration>
             </plugin>
@@ -230,9 +232,9 @@
                             <goal>rename</goal>
                         </goals>
                         <configuration>
-                            <sourceFile>${project.build.directory}/MultiBuildProject-jar-with-dependencies.jar
+                            <sourceFile>${project.build.directory}/halma-jar-with-dependencies.jar
                             </sourceFile>
-                            <destinationFile>${project.build.directory}/MultiBuildProject.jar</destinationFile>
+                            <destinationFile>${project.build.directory}/halma.jar</destinationFile>
                         </configuration>
                     </execution>
                 </executions>

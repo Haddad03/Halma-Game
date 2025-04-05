@@ -77,7 +77,7 @@ public class DefaultConsoleLauncher {
   }
 
   private static void recupererPlayers(String[] args, String[] playerNames) {
-    for (int i = 1; i < args.length; i++) {
+    for (int i = 1; i < args.length - 1; i++) {
       playerNames[i] = args[i];
     }
   }
