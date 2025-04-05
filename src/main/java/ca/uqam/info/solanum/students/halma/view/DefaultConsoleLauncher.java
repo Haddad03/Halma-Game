@@ -56,7 +56,7 @@ public class DefaultConsoleLauncher {
   private static void runTp03(String[] args) {
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
-    String[] playerNames = new String[args.length];;// ... trouvez une façon d'interpréter les arguments.
+    String[] playerNames = new String[args.length - 1];;// ... trouvez une façon d'interpréter les arguments.
     recupererPlayers(args, playerNames);
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
