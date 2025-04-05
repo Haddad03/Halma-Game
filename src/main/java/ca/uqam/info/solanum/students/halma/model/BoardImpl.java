@@ -370,33 +370,21 @@ public class BoardImpl implements Board {
    */
   private void trouverCibleJoueur(int playerIndex, Field field, Set<Field> tousLesHomeFields,
                                   Set<Field> targetFieldsForPlayer) {
-    if (tousLesHomeFields.contains(field)) {
-      switch (playerIndex) {
-        case 0:
-          targetpourJoueurZero(field, targetFieldsForPlayer);
-          break;
-        case 1:
-          //Determine si le joueur 1 est en dehors de sa zone
-          targetPourJoueurUn(field, targetFieldsForPlayer);
-          break;
-        case 2:
-          //Determine si le joueur 2 est en dehors de sa zone
-          targetPourJoueurDeux(field, targetFieldsForPlayer);
-          break;
-        case 3:
-          //Determine si le joueur 3 est en dehors de sa zone
-          targetPourJoueurTrois(field, targetFieldsForPlayer);
-          break;
-        case 4:
-          //Determine si le joueur 4 est en dehors de sa zone
-          targetPourJoueurQuatre(field, targetFieldsForPlayer);
-          break;
-        case 5:
-          //Determine si le joueur 4 est en dehors de sa zone
-          targetPourJoueurCinq(field, targetFieldsForPlayer);
-          break;
-        default:
-      }
+    boolean isHomeField = tousLesHomeFields.contains(field);
+    if (isHomeField) {
+      handlePlayerTarget(playerIndex, field, targetFieldsForPlayer);
+    }
+  }
+
+  private void handlePlayerTarget(int playerIndex, Field field, Set<Field> targetFields) {
+    switch (playerIndex) {
+      case 0 -> targetpourJoueurZero(field, targetFields);
+      case 1 -> targetPourJoueurUn(field, targetFields);
+      case 2 -> targetPourJoueurDeux(field, targetFields);
+      case 3 -> targetPourJoueurTrois(field, targetFields);
+      case 4 -> targetPourJoueurQuatre(field, targetFields);
+      case 5 -> targetPourJoueurCinq(field, targetFields);
+      default -> { /*On ne fait fait rien*/ }
     }
   }
 
@@ -510,32 +498,31 @@ public class BoardImpl implements Board {
    * @return le champ qui se trouve de origin a neighbour.
    */
   public Field getExtendedNeighbour(Field origin, Field neighbour) {
+    validateInputFields(origin, neighbour);
+    Field extendedField = calculateExtendedField(origin, neighbour);
+    return allFields.contains(extendedField) ? extendedField : null;
+  }
+
+  private void validateInputFields(Field origin, Field neighbour) {
     if (origin == null || neighbour == null) {
       throw new IllegalArgumentException("Les champs ne peuvent pas être null.");
     }
-    if (!getNeighbours(neighbour).contains(origin)) {
-      throw new FieldException("Le champ 'neighbour' n'est pas voisin de 'origin' ");
+    if (!areValidNeighbors(origin, neighbour)) {
+      throw new FieldException("Les champs ne sont pas valides ou voisins");
     }
-    if (!getNeighbours(origin).contains(neighbour)) {
-      throw new FieldException("Le champ n'est pas valide.");
-    }
-    if (!allFields.contains(origin)) {
-      throw new FieldException("Le champ d'origine n'est pas valide.");
-    }
-    if (!allFields.contains(neighbour)) {
-      throw new FieldException("Le champ n'est pas valide.");
-    }
-    //Determine la direction du deplacement entre origin et neighbour
-    int newX = neighbour.x() - origin.x();
-    int newY = neighbour.y() - origin.y();
-    int extendedX = neighbour.x() + newX;
-    int extendedY = neighbour.y() + newY;
-    Field extendedField = new Field(extendedX, extendedY);
-    //Verifie su la case 'extendedField' est sur le plateau
-    if (allFields.contains(extendedField)) {
-      return extendedField;
-    }
-    return null;
+  }
+
+  private boolean areValidNeighbors(Field origin, Field neighbour) {
+    return allFields.contains(origin)
+        && allFields.contains(neighbour)
+        && getNeighbours(origin).contains(neighbour)
+        && getNeighbours(neighbour).contains(origin);
+  }
+
+  private Field calculateExtendedField(Field origin, Field neighbour) {
+    int deltaX = neighbour.x() - origin.x();
+    int deltaY = neighbour.y() - origin.y();
+    return new Field(neighbour.x() + deltaX, neighbour.y() + deltaY);
   }
 
   /**
