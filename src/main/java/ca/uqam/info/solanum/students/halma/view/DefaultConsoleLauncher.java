@@ -29,7 +29,7 @@ public class DefaultConsoleLauncher {
    */
   public static void main(String[] args) {
     //runTp01();
-    //    runTP01();
+    //runTP01();
     runTp03(args);
   }
 
@@ -58,10 +58,10 @@ public class DefaultConsoleLauncher {
     }
 
     //Calcul du nombre de joueurs
-    int nbPLayers = args.length -1;
+    int nbPlayers = args.length - 1;
 
     //Verification que le nombre de joueurs est exactement 3 ou 6
-    if (nbPLayers != 3 && nbPLayers != 6) {
+    if (nbPlayers != 3 && nbPlayers != 6) {
       System.out.println("Le nombre de joueurs doit etre soit 3 ou 6.");
       throw new IllegalArgumentException("Nombre de joueurs invalide.");
     }
