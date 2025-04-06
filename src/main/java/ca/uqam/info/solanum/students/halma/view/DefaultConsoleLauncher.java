@@ -29,7 +29,7 @@ public class DefaultConsoleLauncher {
    */
   public static void main(String[] args) {
     //runTp01();
-    //    runTP01();
+    //runTP01();
     runTp03(args);
   }
 
@@ -52,11 +52,29 @@ public class DefaultConsoleLauncher {
   }
 
   private static void runTp03(String[] args) {
+
+    if (args.length < 2) {
+      throw new IllegalArgumentException("Nombre d'arguments insuffisant.");
+    }
+
+    //Calcul du nombre de joueurs
+    int nbPlayers = args.length - 1;
+
+    //Verification que le nombre de joueurs est exactement 3 ou 6
+    if (nbPlayers != 3 && nbPlayers != 6) {
+      System.out.println("Le nombre de joueurs doit etre soit 3 ou 6.");
+      throw new IllegalArgumentException("Nombre de joueurs invalide.");
+    }
+
+
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
+
+    //Construis la liste de joueurs a partir des arguments
     String[] playerNames = new String[args.length - 1];
-    ;// ... trouvez une façon d'interpréter les arguments.
     recupererPlayers(args, playerNames);
+
+
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
@@ -77,8 +95,8 @@ public class DefaultConsoleLauncher {
   }
 
   private static void recupererPlayers(String[] args, String[] playerNames) {
-    for (int i = 1; i < args.length - 1; i++) {
-      playerNames[i] = args[i];
+    for (int i = 1; i < args.length; i++) {
+      playerNames[i - 1] = args[i];
     }
   }
 
