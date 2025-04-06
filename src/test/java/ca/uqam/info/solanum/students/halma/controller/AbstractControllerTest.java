@@ -1,8 +1,10 @@
-package ca.uqam.info.solanum.inf2050.f24halma.controller;
+package ca.uqam.info.solanum.students.halma.controller;
 
 import static ca.uqam.info.solanum.inf2050.f24halma.controller.Move.deserializeMoveList;
 import static ca.uqam.info.solanum.inf2050.f24halma.model.Field.deserializeSetOfFields;
 
+import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
+import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
 import ca.uqam.info.solanum.inf2050.f24halma.model.FieldException;
 import java.util.Collections;
