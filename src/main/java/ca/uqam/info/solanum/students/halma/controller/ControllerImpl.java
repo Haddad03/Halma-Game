@@ -8,6 +8,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.students.halma.model.BoardImpl;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -26,7 +27,7 @@ public class ControllerImpl implements Controller {
   /**
    * Case courante dans une séquence de sauts.
    */
-  private Field derniereCaseSautee = null;
+  private Field derniereCaseSautee;
 
   /**
    * Constructeur prenant un modèle déjà instancié.
@@ -73,14 +74,12 @@ public class ControllerImpl implements Controller {
   @Override
   public List<Move> getPlayerMoves() {
       List<Move> mouvementsPossibles = new ArrayList<>();
-
       int joueur = model.getCurrentPlayer();
       BoardImpl board = (BoardImpl) model.getBoard();
 
       if (derniereCaseSautee != null) {
           Set<Field> dejaVisitees = new HashSet<>();
           exploreSaute(derniereCaseSautee, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
-
           mouvementsPossibles.add(new Move(derniereCaseSautee, derniereCaseSautee, false));
           return mouvementsPossibles;
       }
@@ -95,37 +94,60 @@ public class ControllerImpl implements Controller {
           Set<Field> dejaVisitees = new HashSet<>();
           exploreSaute(origine, origine, dejaVisitees, mouvementsPossibles);
       }
-
       return mouvementsPossibles;
   }
 
     /**
-   * Exploration récursive des sauts possibles à partir d'une case.
-   *
-   * @param origine  case de départ du pion
-   * @param courant  position actuelle dans la récursion
-   * @param visites  ensemble des cases déjà visitées
-   * @param resultat liste accumulée des mouvements trouvés
-   */
-  private void exploreSaute(Field origine, Field courant, Set<Field> visites, List<Move> resultat) {
-    visites.add(courant); //marque la case pour eviter de sauter au meme endroit
-    BoardImpl board = (BoardImpl) model.getBoard();
-    Set<Field> voisins = board.getNeighbours(courant);
-    for (Field voisin : voisins) { //parcourt chaque voisin
-      Field saute = board.getExtendedNeighbour(courant, voisin); //case apres le voisin
-      if (saute != null && !visites.contains(saute)
-          && !model.isClear(voisin)
-          && model.isClear(
-          saute)) { //si case apres le voisin existe +
-        // pas encore visiter la case + voisin occupe + case libre
-        if (debutSequenceSaut != null && saute.equals(debutSequenceSaut)) {
-          continue;
+     * Explore récursivement tous les sauts possibles à partir d'une position courante.
+     * Ajoute à la liste de résultats tous les mouvements de saut valides atteignables depuis l'origine.
+     *
+     * @param origine  La position initiale du pion ayant commencé le saut.
+     * @param courant  La position actuelle du pion en cours de saut.
+     * @param visites  L'ensemble des cases déjà visitées pour éviter les boucles.
+     * @param resultat La liste cumulative des mouvements de saut valides trouvés.
+     */
+    private void exploreSaute(Field origine, Field courant, Set<Field> visites,
+                              List<Move> resultat) {
+        visites.add(courant);
+        BoardImpl board = (BoardImpl) model.getBoard();
+
+        for (Field voisin : board.getNeighbours(courant)) {
+            Field saute = board.getExtendedNeighbour(courant, voisin);
+
+            if (peutSauterVers(courant, voisin, saute, visites)) {
+                resultat.add(new Move(origine, saute, true));
+                exploreSaute(origine, saute, visites, resultat);
+            }
         }
-        resultat.add(new Move(origine, saute, true)); //ajout a la liste de mouvement possible
-        exploreSaute(origine, saute, visites, resultat);
-      }
     }
-  }
+
+    /**
+     * Détermine si un saut est valide entre une case courante et une case "saute".
+     *
+     * @param courant  La position actuelle du pion.
+     * @param voisin   La case voisine immédiate de courant.
+     * @param saute    La case cible du saut (au-delà du voisin).
+     * @param visites  Les cases déjà visitées pour éviter les cycles.
+     * @return true si le saut est valide selon les règles du jeu, false sinon.
+     */
+    private boolean peutSauterVers(Field courant, Field voisin, Field saute, Set<Field> visites) {
+        if (saute == null) {
+            return false;
+        }
+        if (visites.contains(saute)) {
+            return false;
+        }
+        if (model.isClear(voisin)) {
+            return false;
+        }
+        if (!model.isClear(saute)) {
+            return false;
+        }
+        if (debutSequenceSaut != null && saute.equals(debutSequenceSaut)) {
+            return false;
+        }
+        return true;
+    }
 
   /**
    * Exécute un mouvement choisi par le joueur :
@@ -150,8 +172,7 @@ public class ControllerImpl implements Controller {
     model.occupyField(currentPlayer, move.target());
 
     //Logique de saut
-    if (move.jump()) {
-      //Si origin == target, on arrete la sequence de saut et on passe au joueur suivant
+    if (move.jump()) {//Si origin == target, on arrete la sequence de saut et on passe au joueur suivant
       if (move.origin().equals(move.target())) {
         //Fin sequence de saut
         derniereCaseSautee = null;
@@ -194,15 +215,4 @@ public class ControllerImpl implements Controller {
     }
     return false;
   }
-
-  /*  @Override
-  public boolean isGameOver() {
-    return IntStream.range(0, getModel().getPlayerNames().length)
-        .anyMatch(i -> isPlayerGameOver(i));
-  }
-
-  private boolean isPlayerGameOver(int playerIndex) {
-    return getModel().getBoard().getTargetFieldsForPlayer(playerIndex).
-    containsAll(getModel().getPlayerFields(playerIndex));
-  }*/
 }
