@@ -62,6 +62,18 @@ public class BoardImplTest {
     }
 
     @Test
+    public void testEqualsWithNull() {
+        BoardImpl board = new BoardImpl(3);
+        assertFalse(board.equals(null));
+    }
+
+    @Test
+    public void testEqualsWithDifferentType() {
+        BoardImpl board = new BoardImpl(3);
+        assertFalse(board.equals("not a board"));
+    }
+
+    @Test
     public void testEqualsSelf() {
         assertTrue(board.equals(board));
     }
@@ -75,6 +87,7 @@ public class BoardImplTest {
     public void testNotEqualsDifferentType() {
         assertFalse(board.equals("not a board"));
     }
+
 
 
 }
