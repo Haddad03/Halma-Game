@@ -54,7 +54,7 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.5-tp3-regressed</version>
+            <version>f25-1.6-tp3-regressed</version>
             <scope>test</scope>
         </dependency>
 
@@ -181,7 +181,7 @@
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>80%</minimum>
+                                            <minimum>90%</minimum>
                                         </limit>
                                     </limits>
                                 </rule>
