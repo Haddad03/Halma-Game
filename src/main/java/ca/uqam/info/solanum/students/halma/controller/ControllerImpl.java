@@ -57,6 +57,10 @@ public class ControllerImpl implements Controller {
   public ModelReadOnly getModel() {
     return model;
   }
+  /**
+   * Le Debut de la sequence de saut.
+   */
+  private Field debutSequenceSaut = null;
 
   /**
    * Retourne tous les mouvements valides que le joueur actif peut effectuer :
@@ -72,10 +76,11 @@ public class ControllerImpl implements Controller {
     int joueur = model.getCurrentPlayer(); //stockage des mouvements
     Set<Field> positions = model.getPlayerFields(joueur); //indice du joeur
     BoardImpl board = (BoardImpl) model.getBoard(); //les cases ou se trouvent les joueurs
+
     if (derniereCaseSautee != null) {
       // Poursuite de saut : seul le pion déjà bougé peut continuer
       Set<Field> dejaVisitees = new HashSet<>();
-      exploreSaute(derniereCaseSautee, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
+      exploreSaute(debutSequenceSaut, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
       mouvementsPossibles.add(
           new Move(derniereCaseSautee, derniereCaseSautee, false)); // mouvement nul
       return mouvementsPossibles;
@@ -117,6 +122,9 @@ public class ControllerImpl implements Controller {
           && model.isClear(
           saute)) { //si case apres le voisin existe +
         // pas encore visiter la case + voisin occupe + case libre
+        if (debutSequenceSaut != null && saute.equals(debutSequenceSaut)) {
+          continue;
+        }
         resultat.add(new Move(origine, saute, true)); //ajout a la liste de mouvement possible
         exploreSaute(origine, saute, visites, resultat);
       }
@@ -144,19 +152,25 @@ public class ControllerImpl implements Controller {
     model.clearField(move.origin());
     //Placer la piece sur la case cible
     model.occupyField(currentPlayer, move.target());
+
     //Logique de saut
     if (move.jump()) {
       //Si origin == target, on arrete la sequence de saut et on passe au joueur suivant
       if (move.origin().equals(move.target())) {
+        //Fin sequence de saut
         derniereCaseSautee = null;
+        debutSequenceSaut = null;
         passerAuJoueurSuivant();
       } else {
         //On continue le saut, sans passer au joueur suivant
+        if (debutSequenceSaut == null) {
+          debutSequenceSaut = move.origin();
+        }
         derniereCaseSautee = move.target();
       }
     } else {
-      //Deplacement simple
       derniereCaseSautee = null;
+      debutSequenceSaut = null;
       passerAuJoueurSuivant();
     }
   }
