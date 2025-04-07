@@ -72,38 +72,34 @@ public class ControllerImpl implements Controller {
    */
   @Override
   public List<Move> getPlayerMoves() {
-    List<Move> mouvementsPossibles = new ArrayList<>();
-    int joueur = model.getCurrentPlayer(); //stockage des mouvements
-    Set<Field> positions = model.getPlayerFields(joueur); //indice du joeur
-    BoardImpl board = (BoardImpl) model.getBoard(); //les cases ou se trouvent les joueurs
+      List<Move> mouvementsPossibles = new ArrayList<>();
 
-    if (derniereCaseSautee != null) {
-      // Poursuite de saut : seul le pion déjà bougé peut continuer
-      Set<Field> dejaVisitees = new HashSet<>();
-      exploreSaute(debutSequenceSaut, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
-      mouvementsPossibles.add(
-          new Move(derniereCaseSautee, derniereCaseSautee, false)); // mouvement nul
-      return mouvementsPossibles;
-    }
-    // Cas normal : début de tour
-    for (Field origine : positions) {
-      // Mouvements simples
-      for (Field voisin : board.getNeighbours(origine)) {
-        if (model.isClear(voisin)) {
-          mouvementsPossibles.add(new Move(origine, voisin,
-              false)); //Si la case est libre,
-          // c’est un mouvement simple alors on l’ajoute à la liste.
-        }
+      int joueur = model.getCurrentPlayer();
+      BoardImpl board = (BoardImpl) model.getBoard();
+
+      if (derniereCaseSautee != null) {
+          Set<Field> dejaVisitees = new HashSet<>();
+          exploreSaute(derniereCaseSautee, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
+
+          mouvementsPossibles.add(new Move(derniereCaseSautee, derniereCaseSautee, false));
+          return mouvementsPossibles;
       }
-      // Mouvements par saut
-      Set<Field> dejaVisitees = new HashSet<>();
-      exploreSaute(origine, origine, dejaVisitees,
-          mouvementsPossibles); //detecter tous les sauts possibles
-    }
-    return mouvementsPossibles;
+
+      Set<Field> positions = model.getPlayerFields(joueur);
+      for (Field origine : positions) {
+          for (Field voisin : board.getNeighbours(origine)) {
+              if (model.isClear(voisin)) {
+                  mouvementsPossibles.add(new Move(origine, voisin, false));
+              }
+          }
+          Set<Field> dejaVisitees = new HashSet<>();
+          exploreSaute(origine, origine, dejaVisitees, mouvementsPossibles);
+      }
+
+      return mouvementsPossibles;
   }
 
-  /**
+    /**
    * Exploration récursive des sauts possibles à partir d'une case.
    *
    * @param origine  case de départ du pion
