@@ -1,5 +1,5 @@
 | ID  			        |    Prénom     	    |      Nom 		        | Contribution (%) |
 |-----------------------|-----------------------|-----------------------|------------------|
-| MENM92350100 		    | Madeleine   		    | Mendy		 	        |      50          |
-| YAYA92080300 	        | Anis   		        | Yaya  		        |      30     	   |
-| ALHE74110304	        | Elias		            | Al Haddad  		    |      30          |
+| MENM92350100 		    | Madeleine   		    | Mendy		 	        | 55               |
+| YAYA92080300 	        | Anis   		        | Yaya  		        | 30     	         |
+| ALHE74110304	        | Elias		            | Al Haddad  		    | 30               |

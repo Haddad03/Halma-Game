@@ -121,11 +121,9 @@ public class ModelImpl implements Model {
    */
   @Override
   public boolean isClear(Field field) throws FieldException {
-
-    if (field.x() < 0 || field.y() <0) {
-      throw new FieldException("Field invalide" );
+    if (field.x() < 0 || field.y() < 0) {
+      throw new FieldException("Field invalide");
     }
-
     for (int i = 0; i < playerFields.length; i++) {
       if (playerFields[i].contains(field)) {
         return false;

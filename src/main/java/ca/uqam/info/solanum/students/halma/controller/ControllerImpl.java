@@ -96,7 +96,8 @@ public class ControllerImpl implements Controller {
 
   /**
    * Explore récursivement tous les sauts possibles à partir d'une position courante.
-   * Ajoute à la liste de résultats tous les mouvements de saut valides atteignables depuis l'origine.
+   * Ajoute à la liste de résultats tous les mouvements de
+   * saut valides atteignables depuis l'origine.
    *
    * @param origine  La position initiale du pion ayant commencé le saut.
    * @param courant  La position actuelle du pion en cours de saut.
@@ -166,7 +167,9 @@ public class ControllerImpl implements Controller {
     //Placer la piece sur la case cible
     model.occupyField(currentPlayer, move.target());
     //Logique de saut
-    if (move.jump()) {//Si origin == target, on arrete la sequence de saut et on passe au joueur suivant
+    if (move.jump()) {
+      //Si origin == target,
+      // on arrete la sequence de saut et on passe au joueur suivant
       if (move.origin().equals(move.target())) {
         //Fin sequence de saut
         derniereCaseSautee = null;
