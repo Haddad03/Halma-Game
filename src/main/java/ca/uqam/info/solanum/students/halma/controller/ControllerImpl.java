@@ -4,7 +4,6 @@ import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
-import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.students.halma.model.BoardImpl;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
@@ -31,15 +30,6 @@ public class ControllerImpl implements Controller {
    * Le Debut de la sequence de saut.
    */
   private Field debutSequenceSaut = null;
-
-  /**
-   * Constructeur prenant un modèle déjà instancié.
-   *
-   * @param model le modèle du jeu
-   */
-  public ControllerImpl(Model model) {
-    this.model = (ModelImpl) model;
-  }
 
   /**
    * Constructeur qui crée un modèle à partir d'une fabrique.
