@@ -130,23 +130,4 @@ public class DefaultConsoleLauncher {
     System.out.println("\n\n");
   }
 
-  private static void runTp04(String[] args) {
-    // Parse runtime parameters
-    int baseSize = Integer.parseInt(args[0]);
-    String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
-    ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
-    // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector depending on current build profile)
-    MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
-    // Initialize controller
-    Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
-    // Initialize visualizer
-    boolean useColours = true;
-    TextualVisualizer visualizer = new TextualVisualizer(useColours);
-    // Proceed until game end
-    while (!controller.isGameOver()) {
-      printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
-    }
-    System.out.println(visualizer.stringifyModel(controller.getModel()));
-    System.out.println("GAME OVER!");
-  }
 }
