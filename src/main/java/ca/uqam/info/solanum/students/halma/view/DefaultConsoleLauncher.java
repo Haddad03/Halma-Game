@@ -9,6 +9,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
+import java.util.Arrays;
 import java.util.List;
 // TODO: create something implementing ModelFactory in controller package, and import it here
 
@@ -52,29 +53,21 @@ public class DefaultConsoleLauncher {
   }
 
   private static void runTp03(String[] args) {
-
     if (args.length < 2) {
       throw new IllegalArgumentException("Nombre d'arguments insuffisant.");
     }
-
     //Calcul du nombre de joueurs
     int nbPlayers = args.length - 1;
-
     //Verification que le nombre de joueurs est exactement 3 ou 6
     if (nbPlayers != 3 && nbPlayers != 6) {
       System.out.println("Le nombre de joueurs doit etre soit 3 ou 6.");
       throw new IllegalArgumentException("Nombre de joueurs invalide.");
     }
-
-
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
-
     //Construis la liste de joueurs a partir des arguments
     String[] playerNames = new String[args.length - 1];
     recupererPlayers(args, playerNames);
-
-
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
@@ -135,5 +128,25 @@ public class DefaultConsoleLauncher {
     // Perform selected action:
     controller.performMove(selectedMove);
     System.out.println("\n\n");
+  }
+
+  private static void runTp04(String[] args) {
+    // Parse runtime parameters
+    int baseSize = Integer.parseInt(args[0]);
+    String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
+    ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
+    // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector depending on current build profile)
+    MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
+    // Initialize controller
+    Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
+    // Initialize visualizer
+    boolean useColours = true;
+    TextualVisualizer visualizer = new TextualVisualizer(useColours);
+    // Proceed until game end
+    while (!controller.isGameOver()) {
+      printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
+    }
+    System.out.println(visualizer.stringifyModel(controller.getModel()));
+    System.out.println("GAME OVER!");
   }
 }
