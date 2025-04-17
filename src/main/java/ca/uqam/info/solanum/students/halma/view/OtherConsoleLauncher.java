@@ -3,11 +3,13 @@ package ca.uqam.info.solanum.students.halma.view;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
+import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.view.InteractiveMoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class OtherConsoleLauncher {
@@ -16,17 +18,39 @@ public class OtherConsoleLauncher {
   }
 
   private static void runTp04(String[] args) {
+
+    if(args.length < 2) {
+      throw new IllegalArgumentException("Wrong number of arguments");
+    }
+
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
+
+    //Verification du nombre de joueurs
+    if (args.length != 4 && args.length != 7) {
+      throw new IllegalArgumentException("Le nombre de joueurs doit etre 3 ou 6");
+    }
+
     String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
+
+    //Creation du profil de L'IA (madMax)
+    String profilIA = "MadMax";
+    if (args.length > 1 + playerNames.length) {
+      profilIA = args[playerNames.length - 1]; //Dernier argument est celui de l'IA
+    }
+
     ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
     // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector depending on current build profile)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
+
+
     // Initialize controller
     Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
+
     // Initialize visualizer
     boolean useColours = true;
     TextualVisualizer visualizer = new TextualVisualizer(useColours);
+
     // Proceed until game end
     while (!controller.isGameOver()) {
       printAndRequestAndPerformAction(controller, visualizer, moveSelectors);
@@ -40,23 +64,24 @@ public class OtherConsoleLauncher {
                                                       MoveSelector[] moveSelectors) {
     // Clear the screen (Works only on native ANSI terminals, not in IDE / windows)
     visualizer.clearScreen(); // Comment out this line if you're on windows.
+
     // Retrieve and visualize model
     System.out.println(visualizer.stringifyModel(controller.getModel()));
+
     // Print all possible actions:
     System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
     System.out.println(visualizer.announcePossibleMoves(controller.getPlayerMoves()));
+
     // Request action and visualize choice (for current player)
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
-    // if more than one move, ask selector
-    Move selectedMove = null;
-    if (availableMoves.size() > 1) {
-      selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
-    } else {
-      // If only one move available, directly apply it.
-      selectedMove = availableMoves.getFirst();
-    }
+
+    //Sort and select move
+    Collections.sort(availableMoves);
+    Move selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
+
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
+
     // Perform selected action:
     controller.performMove(selectedMove);
     System.out.println("\n\n");
@@ -71,4 +96,6 @@ public class OtherConsoleLauncher {
     }
     return moveSelectors;
   }
+
+
 }
