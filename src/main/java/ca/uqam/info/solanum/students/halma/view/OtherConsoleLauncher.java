@@ -3,11 +3,14 @@ package ca.uqam.info.solanum.students.halma.view;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
-import ca.uqam.info.solanum.inf2050.f24halma.model.Model;
 import ca.uqam.info.solanum.inf2050.f24halma.view.InteractiveMoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
+import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
+import ca.uqam.info.solanum.students.halma.view.ai.KeksliMoveSelector;
+import ca.uqam.info.solanum.students.halma.view.ai.MadMaxMoveSelector;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -39,10 +42,9 @@ public class OtherConsoleLauncher {
       profilIA = args[playerNames.length - 1]; //Dernier argument est celui de l'IA
     }
 
-    ModelFactory modelFactory = playerNamesToModelFactory(playerNames);
+    ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector depending on current build profile)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
-
 
     // Initialize controller
     Controller controller = new ControllerImpl(modelFactory, baseSize, playerNames);
@@ -62,40 +64,39 @@ public class OtherConsoleLauncher {
   private static void printAndRequestAndPerformAction(Controller controller,
                                                       TextualVisualizer visualizer,
                                                       MoveSelector[] moveSelectors) {
-    // Clear the screen (Works only on native ANSI terminals, not in IDE / windows)
-    visualizer.clearScreen(); // Comment out this line if you're on windows.
-
-    // Retrieve and visualize model
+    visualizer.clearScreen();
     System.out.println(visualizer.stringifyModel(controller.getModel()));
-
-    // Print all possible actions:
     System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
     System.out.println(visualizer.announcePossibleMoves(controller.getPlayerMoves()));
 
-    // Request action and visualize choice (for current player)
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
-
-    //Sort and select move
     Collections.sort(availableMoves);
     Move selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
 
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
-
-    // Perform selected action:
     controller.performMove(selectedMove);
     System.out.println("\n\n");
   }
 
-  // Plus tard (TP4), quand on utilise des IAs, il y aura des autres "MoveSelectors"
-  // qui ne sont pas interactifs mais font leur propre choix.
   private static MoveSelector[] playerNamesToMoveSelectors(String[] playerNames) {
-    MoveSelector[] moveSelectors = new MoveSelector[playerNames.length];
-    for (int i = 0; i < moveSelectors.length; i++) {
-      moveSelectors[i] = new InteractiveMoveSelector();
+    MoveSelector[] selectors = new MoveSelector[playerNames.length];
+    for (int i = 0; i < playerNames.length; i++) {
+      if (playerNames[i].equalsIgnoreCase("AI")) {
+        selectors[i] = getAISelector();
+      } else {
+        selectors[i] = new InteractiveMoveSelector();
+      }
     }
-    return moveSelectors;
+    return selectors;
   }
 
-
+  private static MoveSelector getAISelector() {
+    String aiType = System.getProperty("halma.ai", "madmax");
+    return switch (aiType.toLowerCase()) {
+      case "keksli" -> new KeksliMoveSelector();
+      case "madmax" -> new MadMaxMoveSelector();
+      default -> throw new IllegalArgumentException("Profil IA inconnu : " + aiType);
+    };
+  }
 }

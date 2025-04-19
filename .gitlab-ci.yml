@@ -1,0 +1,27 @@
+stages:
+  - build
+  - deploy
+
+# Compilation + tests
+build:
+  stage: build
+  script:
+    - mvn clean verify
+  artifacts:
+    paths:
+      - target/
+    expire_in: 1 week
+
+# Générer et publier le .jar + javadoc
+pages:
+  stage: deploy
+  script:
+    - mkdir .public
+    - cp target/halma.jar .public/
+    - mvn javadoc:javadoc
+    - cp -r target/site/apidocs .public/javadoc
+  artifacts:
+    paths:
+      - .public
+  only:
+    - main
