@@ -1,0 +1,8 @@
+PASS: StarControllerTest testMassiveStarFieldPlayerInitialMovesPlayer0 => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testMassiveStarFieldPlayerInitialMovesPlayer0" test
+FAIL: StarControllerTest testAttemptIllegalMoveWithoutBounds => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalMoveWithoutBounds" test
+PASS: StarControllerTest testAttemptIllegalMoveOutOfBounds => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalMoveOutOfBounds" test
+PASS: StarControllerTest testAttemptIllegalMoveOutOfStar => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalMoveOutOfStar" test
+PASS: StarControllerTest testAttemptIllegalMoveOutOfBoard => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalMoveOutOfBoard" test
+PASS: StarControllerTest testAttemptIllegalMoveNegativeOutOfBoard => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalMoveNegativeOutOfBoard" test
+PASS: StarControllerTest testAttemptIllegalDirectWin => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testAttemptIllegalDirectWin" test
+PASS: StarControllerTest testIllusionalJump => mvn -Dcheckstyle.skip=true -Dmaven.javadoc.skip=true -Dtest="StarControllerTest#testIllusionalJump" test

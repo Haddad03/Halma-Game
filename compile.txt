@@ -1,0 +1,29 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Students f24-1.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ halma ---
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ halma ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ halma ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ halma ---
+[INFO] skip non existing resourceDirectory /Users/schieder/Desktop/submissions/halma223/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ halma ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 5 source files with javac [debug release 21] to target/classes
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java uses unchecked or unsafe operations.
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: Recompile with -Xlint:unchecked for details.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.725 s
+[INFO] Finished at: 2025-04-19T18:07:12-04:00
+[INFO] ------------------------------------------------------------------------

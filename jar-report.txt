@@ -1,0 +1,5 @@
+Program did stall (expected: true): java -jar target/halma.jar 2 M M M (Tested if program starts up correctly, with correct params provided)
+Program did stall (expected: true): java -jar target/halma.jar 3 M M M (Tested if program starts up correctly, with correct params provided, larger field)
+Program did not stall (expected: false): java -jar target/halma.jar (Tested if program rejects if no params)
+Program did not stall (expected: false): java -jar target/halma.jar M M M (Tested if program rejects incorrect params - missing size)
+Program did not stall (expected: false): java -jar target/halma.jar 1 M M (Tested if program rejects incorrect params - not enough players)
