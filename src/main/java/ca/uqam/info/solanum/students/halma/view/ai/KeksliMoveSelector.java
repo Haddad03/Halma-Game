@@ -13,13 +13,14 @@ import java.util.List;
  * </p>
  */
 public class KeksliMoveSelector implements MoveSelector {
-    /**
-     * Sélectionne un mouvement parmi les mouvements disponibles.
-     * Trie la liste des mouvements et retourne le premier mouvement.
-     *
-     * @param availableMoves la liste des mouvements possibles pour le joueur courant
-     * @return le mouvement sélectionné, ou {@code null} si aucun mouvement n'est disponible
-     */
+
+  /**
+   * Sélectionne un mouvement parmi les mouvements disponibles.
+   * Trie la liste des mouvements et retourne le premier mouvement.
+   *
+   * @param availableMoves la liste des mouvements possibles pour le joueur courant
+   * @return le mouvement sélectionné, ou {@code null} si aucun mouvement n'est disponible
+   */
   @Override
   public Move selectMove(List<Move> availableMoves) {
 

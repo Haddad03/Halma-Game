@@ -502,6 +502,7 @@ public class BoardImpl implements Board {
     Field extendedField = calculateExtendedField(origin, neighbour);
     return allFields.contains(extendedField) ? extendedField : null;
   }
+
   /**
    * Valide que deux cases d'entrée (origin et neighbour) sont correctes.
    * <p>
@@ -522,6 +523,7 @@ public class BoardImpl implements Board {
       throw new FieldException("Les champs ne sont pas valides ou voisins");
     }
   }
+
   /**
    * Vérifie si deux cases sont valides et mutuellement voisines sur le plateau.
    *
@@ -535,6 +537,7 @@ public class BoardImpl implements Board {
         && getNeighbours(origin).contains(neighbour)
         && getNeighbours(neighbour).contains(origin);
   }
+
   /**
    * Calcule la case située à la même distance que {@code neighbour} par rapport à {@code origin},
    * utilisée pour les sauts (extended move).

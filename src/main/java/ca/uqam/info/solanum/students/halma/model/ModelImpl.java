@@ -156,6 +156,7 @@ public class ModelImpl implements Model {
     ModelImpl model = (ModelImpl) other;
     return basicAttributesEqual(model) && playerFieldsEqual(model);
   }
+
   /**
    * Vérifie si les attributs de base du modèle courant sont égaux à ceux d'un autre modèle.
    * <p>
@@ -170,12 +171,13 @@ public class ModelImpl implements Model {
         && board.equals(model.board)
         && Arrays.equals(players, model.players);
   }
+
   /**
    * Vérifie si les ensembles de positions des pions des joueurs sont identiques
    * entre le modèle courant et un autre modèle.
    *
    * @param model l'autre modèle à comparer
-   * @return {@code true} si tous les ensembles de positions de pions sont égaux, {@code false} sinon
+   * @return {@code true} si tous les ensembles de positions de pions sont égaux,{@code false} sinon
    */
   private boolean playerFieldsEqual(ModelImpl model) {
     if (playerFields.length != model.playerFields.length) {
@@ -188,6 +190,7 @@ public class ModelImpl implements Model {
     }
     return true;
   }
+
   /**
    * Vérifie s'il existe au moins un ensemble de positions de pions
    * qui diffère entre le modèle courant et un autre modèle.
@@ -258,6 +261,7 @@ public class ModelImpl implements Model {
     }
 
   }
+
   /**
    * Vérifie si le joueur spécifié a gagné la partie.
    * <p>
