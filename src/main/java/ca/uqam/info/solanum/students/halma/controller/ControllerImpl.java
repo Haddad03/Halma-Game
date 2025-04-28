@@ -4,9 +4,11 @@ import ca.uqam.info.solanum.inf2050.f24halma.controller.Controller;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.controller.Move;
 import ca.uqam.info.solanum.inf2050.f24halma.model.Field;
+import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyException;
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.students.halma.model.BoardImpl;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
+import java.awt.font.TextHitInfo;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -39,6 +41,19 @@ public class ControllerImpl implements Controller {
    * @param playerNames  noms des joueurs
    */
   public ControllerImpl(ModelFactory modelFactory, int baseSize, String[] playerNames) {
+
+    if (modelFactory == null) {
+      throw new RuntimeException("modelFactory is null");
+    }
+
+    if (playerNames == null || playerNames.length < 2) {
+      throw new RuntimeException("playerNames is null or empty");
+    }
+
+    if (baseSize <= 0) {
+      throw new RuntimeException("baseSize is null or empty");
+    }
+
     this.model = (ModelImpl) modelFactory.createModel(baseSize, playerNames);
   }
 
@@ -65,14 +80,16 @@ public class ControllerImpl implements Controller {
     List<Move> mouvementsPossibles = new ArrayList<>();
     int joueur = model.getCurrentPlayer();
     BoardImpl board = (BoardImpl) model.getBoard();
+
     if (derniereCaseSautee != null) {
       Set<Field> dejaVisitees = new HashSet<>();
       exploreSaute(derniereCaseSautee, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
       mouvementsPossibles.add(new Move(derniereCaseSautee, derniereCaseSautee, false));
       return mouvementsPossibles;
     }
+
     Set<Field> positions = model.getPlayerFields(joueur);
-    for (Field origine : positions) {
+    for (Field origine : model.getPlayerFields(joueur)) {
       for (Field voisin : board.getNeighbours(origine)) {
         if (model.isClear(voisin)) {
           mouvementsPossibles.add(new Move(origine, voisin, false));
@@ -80,6 +97,11 @@ public class ControllerImpl implements Controller {
       }
       Set<Field> dejaVisitees = new HashSet<>();
       exploreSaute(origine, origine, dejaVisitees, mouvementsPossibles);
+    }
+
+    if (mouvementsPossibles.isEmpty()) {
+      Field any = model.getPlayerFields(joueur).iterator().next();
+      mouvementsPossibles.add(new Move(any, any, false));
     }
     return mouvementsPossibles;
   }
@@ -94,10 +116,12 @@ public class ControllerImpl implements Controller {
    * @param visites  L'ensemble des cases déjà visitées pour éviter les boucles.
    * @param resultat La liste cumulative des mouvements de saut valides trouvés.
    */
-  private void exploreSaute(Field origine, Field courant, Set<Field> visites,
-                            List<Move> resultat) {
+  private void exploreSaute(Field origine, Field courant, Set<Field> visites, List<Move> resultat) {
+
+
     visites.add(courant);
     BoardImpl board = (BoardImpl) model.getBoard();
+
     for (Field voisin : board.getNeighbours(courant)) {
       Field saute = board.getExtendedNeighbour(courant, voisin);
       if (peutSauterVers(courant, voisin, saute, visites)) {
@@ -146,38 +170,72 @@ public class ControllerImpl implements Controller {
    */
   @Override
   public void performMove(Move move) {
-    //Verifie que le mouvement n'est pas null
     if (move == null) {
-      throw new IllegalArgumentException("Le mouvement ne peut pas etre null");
+      throw new IllegalArgumentException("Le mouvement ne peut pas être null.");
     }
-    //Recupere l'indice du joueur actuel
-    int currentPlayer = model.getCurrentPlayer();
-    //Retirer la piece sur la case d'origine
-    model.clearField(move.origin());
-    //Placer la piece sur la case cible
-    model.occupyField(currentPlayer, move.target());
-    //Logique de saut
+
+    BoardImpl board = (BoardImpl) model.getBoard();
+    Field origine = move.origin();
+    Field cible   = move.target();
+    int joueur    = model.getCurrentPlayer();
+
+    if (!board.getAllFields().contains(origine)) {
+      throw new ModelAccessConsistencyException("Origine hors de la zone de jeu.");
+    }
+    if (model.isClear(origine)) {
+      throw new ModelAccessConsistencyException("Origine vide");
+    }
+    if (!model.getPlayerFields(joueur).contains(origine)) {
+      throw new ModelAccessConsistencyException("Origine n’appartient pas au joueur courant.");
+    }
+
+    if (!move.jump()) {
+      if (!origine.equals(cible)
+          && !board.getNeighbours(origine).contains(cible)) {
+        throw new RuntimeException("Déplacement simple illégal.");
+      }
+    } else {
+      if (!origine.equals(cible)) {
+        boolean sautValide = false;
+        for (Field nbr : board.getNeighbours(origine)) {
+          Field atterri = board.getExtendedNeighbour(origine, nbr);
+          if (atterri != null
+              && atterri.equals(cible)
+              && !model.isClear(nbr)
+              && model.isClear(atterri)) {
+            sautValide = true;
+            break;
+          }
+        }
+        if (!sautValide) {
+          throw new RuntimeException("Saut illégal.");
+        }
+      }
+    }
+
+    model.clearField(origine);
+    model.occupyField(joueur, cible);
+
     if (move.jump()) {
-      //Si origin == target,
-      // on arrete la sequence de saut et on passe au joueur suivant
-      if (move.origin().equals(move.target())) {
-        //Fin sequence de saut
+      if (origine.equals(cible)) {
         derniereCaseSautee = null;
-        debutSequenceSaut = null;
+        debutSequenceSaut  = null;
         passerAuJoueurSuivant();
       } else {
-        //On continue le saut, sans passer au joueur suivant
         if (debutSequenceSaut == null) {
-          debutSequenceSaut = move.origin();
+          debutSequenceSaut = origine;
         }
-        derniereCaseSautee = move.target();
+        derniereCaseSautee = cible;
       }
     } else {
       derniereCaseSautee = null;
-      debutSequenceSaut = null;
+      debutSequenceSaut  = null;
       passerAuJoueurSuivant();
     }
   }
+
+
+
 
   /**
    * Passe au joueur suivant dans l'ordre.

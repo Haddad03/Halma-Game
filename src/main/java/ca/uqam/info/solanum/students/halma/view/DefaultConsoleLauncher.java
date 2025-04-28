@@ -9,6 +9,7 @@ import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.inf2050.f24halma.view.TextualVisualizer;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
+import java.util.Arrays;
 import java.util.List;
 // TODO: create something implementing ModelFactory in controller package, and import it here
 
@@ -52,29 +53,21 @@ public class DefaultConsoleLauncher {
   }
 
   private static void runTp03(String[] args) {
-
     if (args.length < 2) {
       throw new IllegalArgumentException("Nombre d'arguments insuffisant.");
     }
-
     //Calcul du nombre de joueurs
     int nbPlayers = args.length - 1;
-
     //Verification que le nombre de joueurs est exactement 3 ou 6
     if (nbPlayers != 3 && nbPlayers != 6) {
       System.out.println("Le nombre de joueurs doit etre soit 3 ou 6.");
       throw new IllegalArgumentException("Nombre de joueurs invalide.");
     }
-
-
     // Parse runtime parameters
     int baseSize = Integer.parseInt(args[0]);
-
     //Construis la liste de joueurs a partir des arguments
     String[] playerNames = new String[args.length - 1];
     recupererPlayers(args, playerNames);
-
-
     // Appellez votre implementation "StarModelFactory" ici.
     ModelFactory modelFactory = new StarModelFactory();
     // Set move selectors // ... plus tard on va utiliser des IA pour choisier des actions.
@@ -136,4 +129,5 @@ public class DefaultConsoleLauncher {
     controller.performMove(selectedMove);
     System.out.println("\n\n");
   }
+
 }

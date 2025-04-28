@@ -47,14 +47,14 @@
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmainterfaces</artifactId>
-            <version>f25-1.5</version>
+            <version>f25-1.6</version>
         </dependency>
 
         <!-- Provided abstract tests, as TEST scoped dependency -->
         <dependency>
             <groupId>ca.uqam.info.solanum</groupId>
             <artifactId>halmatests</artifactId>
-            <version>f25-1.5-tp3-regressed</version>
+            <version>f25-1.6-tp4-regressed</version>
             <scope>test</scope>
         </dependency>
 
@@ -214,6 +214,21 @@
                     </descriptorRefs>
                     <finalName>halma</finalName>
                     <appendAssemblyId>true</appendAssemblyId>
+                </configuration>
+            </plugin>
+
+            <!-- PITEST plugin pour tests de mutation -->
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>1.15.2</version>
+                <configuration>
+                    <targetClasses>
+                        <param>ca.uqam.info.solanum.students.halma.*</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>ca.uqam.info.solanum.students.halma.*</param>
+                    </targetTests>
                 </configuration>
             </plugin>
 

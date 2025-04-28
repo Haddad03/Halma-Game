@@ -157,12 +157,28 @@ public class ModelImpl implements Model {
     return basicAttributesEqual(model) && playerFieldsEqual(model);
   }
 
+  /**
+   * Vérifie si les attributs de base du modèle courant sont égaux à ceux d'un autre modèle.
+   * <p>
+   * Compare l'indice du joueur courant, le plateau de jeu et les noms des joueurs.
+   * </p>
+   *
+   * @param model l'autre modèle à comparer
+   * @return {@code true} si les attributs de base sont égaux, {@code false} sinon
+   */
   private boolean basicAttributesEqual(ModelImpl model) {
     return currentPlayer == model.currentPlayer
         && board.equals(model.board)
         && Arrays.equals(players, model.players);
   }
 
+  /**
+   * Vérifie si les ensembles de positions des pions des joueurs sont identiques
+   * entre le modèle courant et un autre modèle.
+   *
+   * @param model l'autre modèle à comparer
+   * @return {@code true} si tous les ensembles de positions de pions sont égaux,{@code false} sinon
+   */
   private boolean playerFieldsEqual(ModelImpl model) {
     if (playerFields.length != model.playerFields.length) {
       return false;
@@ -175,6 +191,13 @@ public class ModelImpl implements Model {
     return true;
   }
 
+  /**
+   * Vérifie s'il existe au moins un ensemble de positions de pions
+   * qui diffère entre le modèle courant et un autre modèle.
+   *
+   * @param model l'autre modèle à comparer
+   * @return {@code true} s'il existe des ensembles de positions différents, {@code false} sinon
+   */
   private boolean ensembleCaseNonEgausx(ModelImpl model) {
     for (int i = 0; i < playerFields.length; i++) {
       if (!playerFields[i].equals(model.playerFields[i])) {
@@ -236,5 +259,20 @@ public class ModelImpl implements Model {
     if (!isFieldOccupied) {
       throw new ModelAccessConsistencyException("La case spécifiée n'est pas occupée.");
     }
+
+  }
+
+  /**
+   * Vérifie si le joueur spécifié a gagné la partie.
+   * <p>
+   * Un joueur a gagné si tous ses pions occupent les cases de sa zone cible.
+   * </p>
+   *
+   * @param playerIndex l'indice du joueur à vérifier
+   * @return {@code true} si le joueur a gagné, {@code false} sinon
+   */
+  public boolean hasPlayerWon(int playerIndex) {
+    Set<Field> targetFields = board.getTargetFieldsForPlayer(playerIndex);
+    return playerFields[playerIndex].containsAll(targetFields);
   }
 }
