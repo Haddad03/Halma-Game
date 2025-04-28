@@ -238,6 +238,7 @@ public class ModelImpl implements Model {
     }
 
   }
+  
   public boolean hasPlayerWon(int playerIndex) {
     Set<Field> targetFields = board.getTargetFieldsForPlayer(playerIndex);
     return playerFields[playerIndex].containsAll(targetFields);

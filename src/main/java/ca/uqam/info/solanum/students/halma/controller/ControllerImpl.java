@@ -8,7 +8,6 @@ import ca.uqam.info.solanum.inf2050.f24halma.model.ModelAccessConsistencyExcepti
 import ca.uqam.info.solanum.inf2050.f24halma.model.ModelReadOnly;
 import ca.uqam.info.solanum.students.halma.model.BoardImpl;
 import ca.uqam.info.solanum.students.halma.model.ModelImpl;
-
 import java.awt.font.TextHitInfo;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -47,7 +46,7 @@ public class ControllerImpl implements Controller {
       throw new RuntimeException("modelFactory is null");
     }
 
-    if(playerNames == null || playerNames.length < 2) {
+    if (playerNames == null || playerNames.length < 2) {
       throw new RuntimeException("playerNames is null or empty");
     }
 
@@ -81,14 +80,16 @@ public class ControllerImpl implements Controller {
     List<Move> mouvementsPossibles = new ArrayList<>();
     int joueur = model.getCurrentPlayer();
     BoardImpl board = (BoardImpl) model.getBoard();
+
     if (derniereCaseSautee != null) {
       Set<Field> dejaVisitees = new HashSet<>();
       exploreSaute(derniereCaseSautee, derniereCaseSautee, dejaVisitees, mouvementsPossibles);
       mouvementsPossibles.add(new Move(derniereCaseSautee, derniereCaseSautee, false));
       return mouvementsPossibles;
     }
+
     Set<Field> positions = model.getPlayerFields(joueur);
-    for (Field origine : positions) {
+    for (Field origine : model.getPlayerFields(joueur)) {
       for (Field voisin : board.getNeighbours(origine)) {
         if (model.isClear(voisin)) {
           mouvementsPossibles.add(new Move(origine, voisin, false));
@@ -96,6 +97,11 @@ public class ControllerImpl implements Controller {
       }
       Set<Field> dejaVisitees = new HashSet<>();
       exploreSaute(origine, origine, dejaVisitees, mouvementsPossibles);
+    }
+
+    if (mouvementsPossibles.isEmpty()) {
+      Field any = model.getPlayerFields(joueur).iterator().next();
+      mouvementsPossibles.add(new Move(any, any, false));
     }
     return mouvementsPossibles;
   }
@@ -162,40 +168,40 @@ public class ControllerImpl implements Controller {
    * @param move le mouvement à effectuer
    * @throws IllegalArgumentException si le mouvement est null
    */
-//  @Override
-//  public void performMove(Move move) {
-//    //Verifie que le mouvement n'est pas null
-//    if (move == null) {
-//      throw new IllegalArgumentException("Le mouvement ne peut pas etre null");
-//    }
-//    //Recupere l'indice du joueur actuel
-//    int currentPlayer = model.getCurrentPlayer();
-//    //Retirer la piece sur la case d'origine
-//    model.clearField(move.origin());
-//    //Placer la piece sur la case cible
-//    model.occupyField(currentPlayer, move.target());
-//    //Logique de saut
-//    if (move.jump()) {
-//      //Si origin == target,
-//      // on arrete la sequence de saut et on passe au joueur suivant
-//      if (move.origin().equals(move.target())) {
-//        //Fin sequence de saut
-//        derniereCaseSautee = null;
-//        debutSequenceSaut = null;
-//        passerAuJoueurSuivant();
-//      } else {
-//        //On continue le saut, sans passer au joueur suivant
-//        if (debutSequenceSaut == null) {
-//          debutSequenceSaut = move.origin();
-//        }
-//        derniereCaseSautee = move.target();
-//      }
-//    } else {
-//      derniereCaseSautee = null;
-//      debutSequenceSaut = null;
-//      passerAuJoueurSuivant();
-//    }
-//  }
+  //  @Override
+  //  public void performMove(Move move) {
+  //    //Verifie que le mouvement n'est pas null
+  //    if (move == null) {
+  //      throw new IllegalArgumentException("Le mouvement ne peut pas etre null");
+  //    }
+  //    //Recupere l'indice du joueur actuel
+  //    int currentPlayer = model.getCurrentPlayer();
+  //    //Retirer la piece sur la case d'origine
+  //    model.clearField(move.origin());
+  //    //Placer la piece sur la case cible
+  //    model.occupyField(currentPlayer, move.target());
+  //    //Logique de saut
+  //    if (move.jump()) {
+  //      //Si origin == target,
+  //      // on arrete la sequence de saut et on passe au joueur suivant
+  //      if (move.origin().equals(move.target())) {
+  //        //Fin sequence de saut
+  //        derniereCaseSautee = null;
+  //        debutSequenceSaut = null;
+  //        passerAuJoueurSuivant();
+  //      } else {
+  //        //On continue le saut, sans passer au joueur suivant
+  //        if (debutSequenceSaut == null) {
+  //          debutSequenceSaut = move.origin();
+  //        }
+  //        derniereCaseSautee = move.target();
+  //      }
+  //    } else {
+  //      derniereCaseSautee = null;
+  //      debutSequenceSaut = null;
+  //      passerAuJoueurSuivant();
+  //    }
+  //  }
   @Override
   public void performMove(Move move) {
     if (move == null) {

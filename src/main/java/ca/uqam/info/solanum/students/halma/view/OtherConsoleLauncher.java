@@ -10,7 +10,6 @@ import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
 import ca.uqam.info.solanum.students.halma.view.ai.KeksliMoveSelector;
 import ca.uqam.info.solanum.students.halma.view.ai.MadMaxMoveSelector;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -22,7 +21,7 @@ public class OtherConsoleLauncher {
 
   private static void runTp04(String[] args) {
 
-    if(args.length < 2) {
+    if (args.length < 2) {
       throw new IllegalArgumentException("Wrong number of arguments");
     }
 
@@ -37,13 +36,14 @@ public class OtherConsoleLauncher {
     String[] playerNames = Arrays.copyOfRange(args, 1, args.length);
 
     //Creation du profil de L'IA (madMax)
-    String profilIA = "MadMax";
+    String profilIa = "MadMax";
     if (args.length > 1 + playerNames.length) {
-      profilIA = args[playerNames.length - 1]; //Dernier argument est celui de l'IA
+      profilIa = args[playerNames.length - 1]; //Dernier argument est celui de l'IA
     }
 
     ModelFactory modelFactory = new StarModelFactory();
-    // Set move selectors (InteractiveMoveSelector for human players, AI implementing MoveSelector depending on current build profile)
+    // Set move selectors (InteractiveMoveSelector for human players, AI
+    // implementing MoveSelector depending on current build profile)
     MoveSelector[] moveSelectors = playerNamesToMoveSelectors(playerNames);
 
     // Initialize controller
@@ -93,7 +93,7 @@ public class OtherConsoleLauncher {
     MoveSelector[] selectors = new MoveSelector[playerNames.length];
     for (int i = 0; i < playerNames.length; i++) {
       if (playerNames[i].equalsIgnoreCase("AI")) {
-        selectors[i] = getAISelector();
+        selectors[i] = getAiSelector();
       } else {
         selectors[i] = new InteractiveMoveSelector();
       }
@@ -101,7 +101,7 @@ public class OtherConsoleLauncher {
     return selectors;
   }
 
-  private static MoveSelector getAISelector() {
+  private static MoveSelector getAiSelector() {
     String aiType = System.getProperty("halma.ai", "madmax");
     return switch (aiType.toLowerCase()) {
       case "keksli" -> new KeksliMoveSelector();
