@@ -61,9 +61,14 @@ public class ControllerImplTest {
     public void testFinishJumpSequenceEndsTurn() {
         Move jump = getFirstJumpMove();
         if (jump == null) return;
+
+        int playerBefore = controller.getModel().getCurrentPlayer();
         controller.performMove(jump);
+
         Move endMove = new Move(jump.target(), jump.target(), true); // null move
         controller.performMove(endMove);
+
+        int playerAfter = controller.getModel().getCurrentPlayer();
         assertNotEquals("Le tour aurait dû finir après un mouvement nul",
                 controller.getModel().getCurrentPlayer(),
                 controller.getModel().getCurrentPlayer());
