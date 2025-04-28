@@ -18,6 +18,7 @@ import java.util.List;
  * Lanceur alternatif pour le TP4 de Halma étoile.
  *
  * Cette classe permet d'exécuter directement la méthode runTp04.
+ */
 public class OtherConsoleLauncher {
   public static void main(String[] args) {
     runTp04(args);
