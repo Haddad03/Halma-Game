@@ -168,40 +168,6 @@ public class ControllerImpl implements Controller {
    * @param move le mouvement à effectuer
    * @throws IllegalArgumentException si le mouvement est null
    */
-  //  @Override
-  //  public void performMove(Move move) {
-  //    //Verifie que le mouvement n'est pas null
-  //    if (move == null) {
-  //      throw new IllegalArgumentException("Le mouvement ne peut pas etre null");
-  //    }
-  //    //Recupere l'indice du joueur actuel
-  //    int currentPlayer = model.getCurrentPlayer();
-  //    //Retirer la piece sur la case d'origine
-  //    model.clearField(move.origin());
-  //    //Placer la piece sur la case cible
-  //    model.occupyField(currentPlayer, move.target());
-  //    //Logique de saut
-  //    if (move.jump()) {
-  //      //Si origin == target,
-  //      // on arrete la sequence de saut et on passe au joueur suivant
-  //      if (move.origin().equals(move.target())) {
-  //        //Fin sequence de saut
-  //        derniereCaseSautee = null;
-  //        debutSequenceSaut = null;
-  //        passerAuJoueurSuivant();
-  //      } else {
-  //        //On continue le saut, sans passer au joueur suivant
-  //        if (debutSequenceSaut == null) {
-  //          debutSequenceSaut = move.origin();
-  //        }
-  //        derniereCaseSautee = move.target();
-  //      }
-  //    } else {
-  //      derniereCaseSautee = null;
-  //      debutSequenceSaut = null;
-  //      passerAuJoueurSuivant();
-  //    }
-  //  }
   @Override
   public void performMove(Move move) {
     if (move == null) {

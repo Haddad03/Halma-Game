@@ -502,7 +502,18 @@ public class BoardImpl implements Board {
     Field extendedField = calculateExtendedField(origin, neighbour);
     return allFields.contains(extendedField) ? extendedField : null;
   }
-
+  /**
+   * Valide que deux cases d'entrée (origin et neighbour) sont correctes.
+   * <p>
+   * Vérifie que les deux champs ne sont pas nuls, qu'ils existent sur le plateau
+   * et qu'ils sont voisins l'un de l'autre.
+   * </p>
+   *
+   * @param origin la case d'origine
+   * @param neighbour la case voisine supposée
+   * @throws IllegalArgumentException si l'un des champs est null
+   * @throws FieldException si les champs ne sont pas valides ou ne sont pas voisins
+   */
   private void validateInputFields(Field origin, Field neighbour) {
     if (origin == null || neighbour == null) {
       throw new IllegalArgumentException("Les champs ne peuvent pas être null.");
@@ -511,14 +522,27 @@ public class BoardImpl implements Board {
       throw new FieldException("Les champs ne sont pas valides ou voisins");
     }
   }
-
+  /**
+   * Vérifie si deux cases sont valides et mutuellement voisines sur le plateau.
+   *
+   * @param origin la case d'origine
+   * @param neighbour la case voisine supposée
+   * @return true si les deux cases sont valides et voisines, false sinon
+   */
   private boolean areValidNeighbors(Field origin, Field neighbour) {
     return allFields.contains(origin)
         && allFields.contains(neighbour)
         && getNeighbours(origin).contains(neighbour)
         && getNeighbours(neighbour).contains(origin);
   }
-
+  /**
+   * Calcule la case située à la même distance que {@code neighbour} par rapport à {@code origin},
+   * utilisée pour les sauts (extended move).
+   *
+   * @param origin la case d'origine
+   * @param neighbour la case voisine immédiate
+   * @return la case située symétriquement au-delà du voisin
+   */
   private Field calculateExtendedField(Field origin, Field neighbour) {
     int deltaX = neighbour.x() - origin.x();
     int deltaY = neighbour.y() - origin.y();
