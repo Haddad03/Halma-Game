@@ -65,19 +65,29 @@ public class OtherConsoleLauncher {
                                                       TextualVisualizer visualizer,
                                                       MoveSelector[] moveSelectors) {
     visualizer.clearScreen();
+
     System.out.println(visualizer.stringifyModel(controller.getModel()));
+
     System.out.println(visualizer.getCurrentPlayerAnnouncement(controller.getModel()));
     System.out.println(visualizer.announcePossibleMoves(controller.getPlayerMoves()));
 
     int currentPlayer = controller.getModel().getCurrentPlayer();
     List<Move> availableMoves = controller.getPlayerMoves();
+
     Collections.sort(availableMoves);
     Move selectedMove = moveSelectors[currentPlayer].selectMove(availableMoves);
 
     System.out.println(visualizer.getChoseMoveAnnouncement(selectedMove, currentPlayer));
-    controller.performMove(selectedMove);
+
+    if (selectedMove != null) {
+      controller.performMove(selectedMove);
+    } else {
+      System.out.println("Aucun mouvement disponible pour le joueur " + currentPlayer);
+    }
+
     System.out.println("\n\n");
   }
+
 
   private static MoveSelector[] playerNamesToMoveSelectors(String[] playerNames) {
     MoveSelector[] selectors = new MoveSelector[playerNames.length];

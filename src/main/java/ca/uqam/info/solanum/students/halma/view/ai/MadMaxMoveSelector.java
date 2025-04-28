@@ -8,10 +8,13 @@ import java.util.Random;
 
 public class MadMaxMoveSelector implements MoveSelector {
 
-    private static final Random RNG = new Random(42); // Déterministe pour les tests
+    private static final Random RANDOM = new Random();
 
     @Override
-    public Move selectMove(List<Move> moves) {
-        return moves.get(RNG.nextInt(moves.size()));
+    public Move selectMove(List<Move> availableMoves) {
+        if (availableMoves == null || availableMoves.isEmpty()) {
+            return null;
+        }
+        return availableMoves.get(RANDOM.nextInt(availableMoves.size()));
     }
 }

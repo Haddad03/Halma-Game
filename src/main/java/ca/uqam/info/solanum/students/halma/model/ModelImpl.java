@@ -236,5 +236,10 @@ public class ModelImpl implements Model {
     if (!isFieldOccupied) {
       throw new ModelAccessConsistencyException("La case spécifiée n'est pas occupée.");
     }
+
+  }
+  public boolean hasPlayerWon(int playerIndex) {
+    Set<Field> targetFields = board.getTargetFieldsForPlayer(playerIndex);
+    return playerFields[playerIndex].containsAll(targetFields);
   }
 }

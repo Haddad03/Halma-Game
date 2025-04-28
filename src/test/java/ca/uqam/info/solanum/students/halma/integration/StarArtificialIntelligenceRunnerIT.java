@@ -6,17 +6,19 @@ import ca.uqam.info.solanum.inf2050.f24halma.controller.ModelFactory;
 import ca.uqam.info.solanum.inf2050.f24halma.view.MoveSelector;
 import ca.uqam.info.solanum.students.halma.controller.ControllerImpl;
 import ca.uqam.info.solanum.students.halma.controller.StarModelFactory;
+import ca.uqam.info.solanum.students.halma.view.ai.KeksliMoveSelector;
+import ca.uqam.info.solanum.students.halma.view.ai.MadMaxMoveSelector;
 
 public class StarArtificialIntelligenceRunnerIT extends AbstractStarArtificialIntelligenceRunnerIntegrationTest {
 
     @Override
     public MoveSelector getKeksli() {
-        return null;
+        return new KeksliMoveSelector();
     }
 
     @Override
-    public MoveSelector getMadMax(int i) {
-        return null;
+    public MoveSelector getMadMax(int playerIndex) {
+        return new MadMaxMoveSelector();
     }
 
     @Override
@@ -29,18 +31,8 @@ public class StarArtificialIntelligenceRunnerIT extends AbstractStarArtificialIn
         return new StarModelFactory();
     }
 
-//    @Override
-//    protected String getAIName() {
-//        return "AI";
-//    }
-
-//    @Override
-//    protected ModelFactory createModelFactory() {
-//        return new StarModelFactory();
-//    }
-
     @Override
     public boolean isWithTraces() {
-        return false; // ou true si tu veux voir la sortie console
+        return false; // ou true si tu veux voir les détails du déroulement de partie
     }
 }

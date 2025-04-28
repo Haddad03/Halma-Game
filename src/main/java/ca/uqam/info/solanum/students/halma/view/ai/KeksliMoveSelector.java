@@ -9,8 +9,11 @@ import java.util.List;
 public class KeksliMoveSelector implements MoveSelector {
 
     @Override
-    public Move selectMove(List<Move> moves) {
-        Collections.sort(moves); // Trie les mouvements
-        return moves.get(0);     // Retourne le premier
+    public Move selectMove(List<Move> availableMoves) {
+        if (availableMoves == null || availableMoves.isEmpty()) {
+            return null;
+        }
+        Collections.sort(availableMoves);
+        return availableMoves.get(0);
     }
 }
