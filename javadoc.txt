@@ -1,0 +1,47 @@
+1 point removed per javadoc warning...
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Students f24-1.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javadoc:3.4.1:javadoc (default-cli) > generate-sources @ halma >>>
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ halma ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ halma ---
+[INFO] argLine set to -javaagent:/Users/schieder/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/schieder/Desktop/submissions/halma223/target/jacoco.exec,excludes=**/view/*
+[INFO] 
+[INFO] <<< javadoc:3.4.1:javadoc (default-cli) < generate-sources @ halma <<<
+[INFO] 
+[INFO] 
+[INFO] --- javadoc:3.4.1:javadoc (default-cli) @ halma ---
+[INFO] No previous run data found, generating javadoc.
+[WARNING] Javadoc Warnings
+[WARNING] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/view/ai/KeksliMoveSelector.java:15: warning: use of default constructor, which does not provide a comment
+[WARNING] public class KeksliMoveSelector implements MoveSelector {
+[WARNING] ^
+[WARNING] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/view/ai/MadMaxMoveSelector.java:15: warning: use of default constructor, which does not provide a comment
+[WARNING] public class MadMaxMoveSelector implements MoveSelector {
+[WARNING] ^
+[WARNING] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/view/OtherConsoleLauncher.java:22: warning: use of default constructor, which does not provide a comment
+[WARNING] public class OtherConsoleLauncher {
+[WARNING] ^
+[WARNING] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/view/OtherConsoleLauncher.java:23: warning: no comment
+[WARNING] public static void main(String[] args) {
+[WARNING] ^
+[WARNING] 4 warnings
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.120 s
+[INFO] Finished at: 2025-05-08T07:37:48-04:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:3.4.1:javadoc (default-cli) on project halma: An error has occurred in Javadoc report generation: Project contains Javadoc Warnings -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

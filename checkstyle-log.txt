@@ -1,0 +1,25 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Students f24-1.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ halma ---
+[INFO] Starting audit...
+[WARN] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/controller/ControllerImpl.java:171:3: Cyclomatic Complexity is 18 (max allowed is 7). [CyclomaticComplexity]
+Audit done.
+[WARNING] src/main/java/ca/uqam/info/solanum/students/halma/controller/ControllerImpl.java:[171,3] (metrics) CyclomaticComplexity: Cyclomatic Complexity is 18 (max allowed is 7).
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.313 s
+[INFO] Finished at: 2025-05-08T07:37:46-04:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check (default-cli) on project halma: You have 1 Checkstyle violation. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

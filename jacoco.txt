@@ -1,0 +1,132 @@
+mvn clean verify -Dmaven.test.failure.ignore=true -Dmaven.javadoc.skip=true -Dcheckstyle.skip=true -DskipPitest
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------< ca.uqam.info.solanum.students:halma >-----------------
+[INFO] Building Halma Solution Students f24-1.5
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ halma ---
+[INFO] Deleting /Users/schieder/Desktop/submissions/halma223/target
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (validate) @ halma ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ halma ---
+[INFO] argLine set to -javaagent:/Users/schieder/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/schieder/Desktop/submissions/halma223/target/jacoco.exec,excludes=**/view/*
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ halma ---
+[INFO] skip non existing resourceDirectory /Users/schieder/Desktop/submissions/halma223/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ halma ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 21] to target/classes
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java uses unchecked or unsafe operations.
+[INFO] /Users/schieder/Desktop/submissions/halma223/src/main/java/ca/uqam/info/solanum/students/halma/model/ModelImpl.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ halma ---
+[INFO] skip non existing resourceDirectory /Users/schieder/Desktop/submissions/halma223/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ halma ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ halma ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ca.uqam.info.solanum.students.halma.controller.ControllerImplTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in ca.uqam.info.solanum.students.halma.controller.ControllerImplTest
+[INFO] Running ca.uqam.info.solanum.students.halma.controller.StarControllerTest
+[(00,03) -> (01,02), (00,03) -> (01,04)]
+[ERROR] Tests run: 23, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.027 s <<< FAILURE! -- in ca.uqam.info.solanum.students.halma.controller.StarControllerTest
+[ERROR] ca.uqam.info.solanum.students.halma.controller.StarControllerTest.testSixPlayerInitialMovesPlayer4 -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.AssertionError: Controller returned list of player moves differs from expected result. expected:<[(10,07) -> (09,06), (10,07) -> (09,08), (11,08) => (09,06), (11,08) => (09,10), (10,09) -> (09,08), (10,09) -> (09,10), (11,10) => (09,08), (10,11) -> (09,10), (10,11) => (08,13)]> but was:<[(10,07) -> (09,06), (10,07) -> (09,08), (11,08) => (09,06), (11,08) => (09,10), (11,08) => (09,14), (10,09) -> (09,08), (10,09) -> (09,10), (11,10) => (09,08), (10,11) -> (09,10), (10,11) => (08,13)]>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at ca.uqam.info.solanum.inf2050.f24halma.controller.AbstractControllerTest.assertOfferedMovesEquals(AbstractControllerTest.java:67)
+	at ca.uqam.info.solanum.inf2050.f24halma.controller.AbstractStarControllerTest.testSixPlayerInitialMovesPlayer4(AbstractStarControllerTest.java:284)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.execute(JUnit4Provider.java:316)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeWithRerun(JUnit4Provider.java:240)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.executeTestSet(JUnit4Provider.java:214)
+	at org.apache.maven.surefire.junit4.JUnit4Provider.invoke(JUnit4Provider.java:155)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Running ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in ca.uqam.info.solanum.students.halma.controller.StarModelFactoryTest
+[INFO] Running ca.uqam.info.solanum.students.halma.model.BoardImplTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ca.uqam.info.solanum.students.halma.model.BoardImplTest
+[INFO] Running ca.uqam.info.solanum.students.halma.model.StarModelTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ca.uqam.info.solanum.students.halma.model.StarModelTest
+[INFO] Running ca.uqam.info.solanum.students.halma.model.ModelImplTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ca.uqam.info.solanum.students.halma.model.ModelImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   StarControllerTest>AbstractStarControllerTest.testSixPlayerInitialMovesPlayer4:284->AbstractControllerTest.assertOfferedMovesEquals:67 Controller returned list of player moves differs from expected result. expected:<[(10,07) -> (09,06), (10,07) -> (09,08), (11,08) => (09,06), (11,08) => (09,10), (10,09) -> (09,08), (10,09) -> (09,10), (11,10) => (09,08), (10,11) -> (09,10), (10,11) => (08,13)]> but was:<[(10,07) -> (09,06), (10,07) -> (09,08), (11,08) => (09,06), (11,08) => (09,10), (11,08) => (09,14), (10,09) -> (09,08), (10,09) -> (09,10), (11,10) => (09,08), (10,11) -> (09,10), (10,11) => (08,13)]>
+[INFO] 
+[ERROR] Tests run: 82, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+Please refer to /Users/schieder/Desktop/submissions/halma223/target/surefire-reports for the individual test results.
+Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ halma ---
+[INFO] Building jar: /Users/schieder/Desktop/submissions/halma223/target/Halma.jar
+[INFO] 
+[INFO] --- javadoc:3.4.1:jar (attach-javadocs) @ halma ---
+[INFO] Skipping javadoc generation
+[INFO] 
+[INFO] --- assembly:3.7.1:single (default) @ halma ---
+[INFO] Building jar: /Users/schieder/Desktop/submissions/halma223/target/halma-jar-with-dependencies.jar
+[INFO] 
+[INFO] --- copy-rename:1.0.1:rename (rename-file) @ halma ---
+[INFO] Renamed /Users/schieder/Desktop/submissions/halma223/target/halma-jar-with-dependencies.jar to /Users/schieder/Desktop/submissions/halma223/target/halma.jar
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ halma ---
+[INFO] Loading execution data file /Users/schieder/Desktop/submissions/halma223/target/jacoco.exec
+[INFO] Analyzed bundle 'Halma Solution Students' with 6 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (jacoco-check) @ halma ---
+[INFO] Loading execution data file /Users/schieder/Desktop/submissions/halma223/target/jacoco.exec
+[INFO] Analyzed bundle 'halma' with 6 classes
+[WARNING] Rule violated for package ca.uqam.info.solanum.students.halma.controller: lines covered ratio is 0.89, but expected minimum is 0.90
+[WARNING] Rule violated for package ca.uqam.info.solanum.students.halma.view.ai: lines covered ratio is 0.00, but expected minimum is 0.90
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.682 s
+[INFO] Finished at: 2025-05-08T07:37:44-04:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.12:check (jacoco-check) on project halma: Coverage checks have not been met. See log for details. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

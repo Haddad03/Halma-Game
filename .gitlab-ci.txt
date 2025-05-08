@@ -1,0 +1,25 @@
+stages:
+  - build
+  - deploy
+
+build:
+  stage: build
+  script:
+    - mvn clean verify
+  artifacts:
+    paths:
+      - target/
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  script:
+    - mkdir .public
+    - cp target/halma.jar .public/
+    - cp -r target/site/apidocs .public/javadoc
+    - cp -r target/site/jacoco .public/jacoco
+  artifacts:
+    paths:
+      - .public
+  only:
+    - travail-TP4
